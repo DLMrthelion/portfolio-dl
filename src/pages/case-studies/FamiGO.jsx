@@ -6,6 +6,19 @@ import { CaseStudyLayout, CsBlock, SolutionScreens, Metrics, CaseSteps, CsStep, 
    Images: public/images/famigo/  →  write "/images/famigo/<file>"
    ========================================================================== */
 
+// ✏️ EDIT: links ('#' = not set yet). Buttons + team names below.
+const LINKS = {
+  prototype: '#',
+  presentation: '#',
+  RTI: 'https://www.redthreadinnovations.com',
+  MS: 'https://www.linkedin.com/in/mussavirsheikh/',
+  adriana: 'https://adrianabaric.framer.website',
+  denise: 'https://deedoesdesign.webflow.io',
+  euna: 'https://www.linkedin.com/in/euna-lim/',
+  florence: 'https://www.linkedin.com/in/florencelee9211/',
+  gavin: 'https://www.gavinelzinga.com',
+};
+
 // ✏️ EDIT: project details — also used on Home (Featured Work), Projects and "Next project".
 export const meta = {
   slug: 'famigo', // URL: /work/famigo
@@ -22,13 +35,13 @@ export const meta = {
   details: [
     { label: 'Role', value: 'Researcher &\nUX/UI Designer' },
     { label: 'Timeline', value: '2025' },
-    { label: 'Team', value: 'Red Thread Innovations, Mussavir, Adriana Baric, Denise Amelia, Euna Lim, Florence Lee, Gavin Elzinga' },
+    {
+      label: 'Team',
+      value: <><a href={LINKS.RTI}>Red Thread Innovations</a>, <a href={LINKS.MS}>Mussavir</a>, <a href={LINKS.adriana}>Adriana Baric</a>, <a href={LINKS.denise}>Denise Amelia</a>, <a href={LINKS.euna}>Euna Lim</a>, <a href={LINKS.florence}>Florence Lee</a>, <a href={LINKS.gavin}>Gavin Elzinga</a></>,
+    },
     { label: 'Tools', value: 'Illustrator, Figma, FigJam, Figma presentations' },
   ],
 };
-
-// ✏️ EDIT: button links ('#' = not set yet)
-const LINKS = { prototype: '#', presentation: '#' };
 
 // ✏️ EDIT: numbers. source/sourceUrl = the small citation under each number.
 const SCREEN_TIME_STATS = [
@@ -57,7 +70,7 @@ export default function FamiGO() {
   return (
     <CaseStudyLayout meta={meta}>
       {/* ---------- 01 · The Challenge ---------- */}
-      <CsBlock n="01" label="THE CHALLENGE" title="Families are spending less time together... How could we help foster these connections?">
+      <CsBlock n="01" label="THE CHALLENGE" title="Families are spending less and less time together...">
         <p className="pdl-t-lead">Families in modern times are distancing themselves from each other.</p>
         <Metrics items={SCREEN_TIME_STATS} />
       </CsBlock>
@@ -69,7 +82,7 @@ export default function FamiGO() {
 
       {/* ---------- 03 · Solution ---------- */}
       <CsBlock cls="cs-solution" n="03" label="Solution" title="Introducing FamiGO">
-        <p className="pdl-t-lead">A central hub to browse, discover, plan, and record family activities. Made to help families or friends strengthen their relationships.</p>
+        <p className="pdl-t-lead">A central hub to browse, discover, plan, and record family activities. Made to help families or friends strengthen foster quality relationships.</p>
         <FinalButtons />
       </CsBlock>
       {/* ✏️ IMAGES: wide="/images/famigo/solution-wide.jpg" left="…" right="…" */}
@@ -79,17 +92,17 @@ export default function FamiGO() {
       <CsBlock n="04" label="Outcomes" title="Getting families together... One activity at a time.">
         <div className="cs-outcome-row">
           <div className="cs-outcome-text">
-            <p className="pdl-t-lead">FamiGO showed us that family time is more valuable than what you think. And our survey responses showed that there’s a space for an app like FamiGO. Where families not only share time, but also vault memories and experiences together.</p>
+            <p className="pdl-t-lead">FamiGO showed us that family time is more valuable than what you expect. Our survey responses were the key evidence. They not only showed that there’s a space for an app like FamiGO. Where families not only share time, but also, it was proof of the importance of keeping memories and experiences together.</p>
           </div>
           <Pull>FamiGO helps families spark new memories by suggesting group activities.</Pull>
         </div>
         <Metrics items={SURVEY_RESULTS} />
       </CsBlock>
-
+ 
       {/* ---------- 05 · Reflection ---------- */}
       <CsBlock cls="cs-reflection" n="05" label="Reflection" title="What would I do differently?">
-        <p className="pdl-t-lead">I’d love to proceed with our planned MVP for the app, and offer the app to some families to get feedback on the app.</p>
-        <p className="pdl-t-lead">The team, and personally myself, would love to continue with the MVP and all the next advancements we have planned.</p>
+        <p className="pdl-t-lead">I’d love to continue with our planned MVP for the app. And further down the road, offer it to the families that were part of the research and other subjects as a beta test, to get feedback on the app, and improve it. Adding 
+        more ways for us to enhance the app experience. I would also love to explore data security, and integration features within the app.</p>
       </CsBlock>
 
       {/* ---------- In Depth (blue band) ---------- */}
@@ -105,7 +118,7 @@ export default function FamiGO() {
             <div className="cs-body">
               <p className="pdl-t-body" style={{ maxWidth: 'none' }}>We needed context to understand this challenge imposed by RTI. Especially, how familial relationships were being affected nowadays with tech.</p>
               <Metrics items={SCREEN_TIME_STATS} />
-              <div className="cs-outcome-text" style={{ marginBottom: 20, display: 'flex', gap: 45.64 }}>
+              <div className="cs-outcome-text" style={{ marginBottom: 20, display: 'flex', gap: 50}}>
                 <p className="pdl-t-body" style={{ maxWidth: 'none', marginTop: 20 }}>Researching more about this issue showed us that although families were trying to limit the usage of screens, they were turning unsuccessful, and many times just aggravating the issue at hand. So instead of going against this, we decided to turn it around. What if in this case we can make tech suggest, plan and immortalize great moments and activities?</p>
                 <p className="pdl-t-body" style={{ maxWidth: 'none', marginTop: 20 }}>After researching market exposure and the viability of this issue, we found that these stats left us with a question to solve:</p>
               </div>
