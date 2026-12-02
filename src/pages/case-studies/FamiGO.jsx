@@ -1,5 +1,5 @@
 import { Button } from '../../components/GlobalComponents.jsx';
-import { CaseStudyLayout, CsBlock, SolutionScreens, Metrics, CaseSteps, CsStep, Figure, StepImage, Pair, Pull } from '../../components/CaseStudyTemplate.jsx';
+import { CaseStudyLayout, CsBlock, SolutionScreens, Metrics, CaseSteps, CsStep, Figure, StepImage, Pair, Pull, Quote } from '../../components/CaseStudyTemplate.jsx';
 
 /* ==========================================================================
    CASE STUDY 03 — FAMIGO      address: /work/famigo
@@ -60,22 +60,23 @@ export default function FamiGO() {
       <CsBlock n="01" label="THE CHALLENGE" title="Families are spending less time together... How could we help foster these connections?">
         <p className="pdl-t-lead">Families in modern times are distancing themselves from each other.</p>
         <Metrics items={SCREEN_TIME_STATS} />
-        <div className="cs-outcome-text" style={{ marginBottom: 20 }}>
-          <p className="pdl-t-lead">After researching market exposure and the viability of this issue, we found that these stats left us with a question to solve:</p>
-        </div>
-        <Pull style={{ padding: 30 }}>{HMW}</Pull>
       </CsBlock>
 
-      {/* ---------- 02 · Solution ---------- */}
-      <CsBlock cls="cs-solution" n="02" label="Solution" title="Introducing FamiGO">
+      {/* ---------- 02 · The Question ---------- */}
+      <CsBlock cls="cs-question" n="02" label="THE QUESTION" title="How might we...">
+        <Quote>Help families foster connections and create meaningful experiences together?</Quote>
+      </CsBlock>
+
+      {/* ---------- 03 · Solution ---------- */}
+      <CsBlock cls="cs-solution" n="03" label="Solution" title="Introducing FamiGO">
         <p className="pdl-t-lead">A central hub to browse, discover, plan, and record family activities. Made to help families or friends strengthen their relationships.</p>
         <FinalButtons />
       </CsBlock>
       {/* ✏️ IMAGES: wide="/images/famigo/solution-wide.jpg" left="…" right="…" */}
       <SolutionScreens />
 
-      {/* ---------- 03 · Outcomes ---------- */}
-      <CsBlock n="03" label="Outcomes" title="Getting families together... One activity at a time.">
+      {/* ---------- 04 · Outcomes ---------- */}
+      <CsBlock n="04" label="Outcomes" title="Getting families together... One activity at a time.">
         <div className="cs-outcome-row">
           <div className="cs-outcome-text">
             <p className="pdl-t-lead">FamiGO showed us that family time is more valuable than what you think. And our survey responses showed that there’s a space for an app like FamiGO. Where families not only share time, but also vault memories and experiences together.</p>
@@ -85,8 +86,8 @@ export default function FamiGO() {
         <Metrics items={SURVEY_RESULTS} />
       </CsBlock>
 
-      {/* ---------- 04 · Reflection ---------- */}
-      <CsBlock cls="cs-reflection" n="04" label="Reflection" title="What would I do differently?">
+      {/* ---------- 05 · Reflection ---------- */}
+      <CsBlock cls="cs-reflection" n="05" label="Reflection" title="What would I do differently?">
         <p className="pdl-t-lead">I’d love to proceed with our planned MVP for the app, and offer the app to some families to get feedback on the app.</p>
         <p className="pdl-t-lead">The team, and personally myself, would love to continue with the MVP and all the next advancements we have planned.</p>
       </CsBlock>

@@ -10,9 +10,11 @@ import { CaseStudyLayout, CsBlock, SolutionScreens, Metrics, CaseSteps, CsStep, 
 const LINKS = {
   video: '#',
   study: '#',
-  povFilm: '#',
-  immersive: '#',
-  gavin: '#',
+  povFilm: 'https://www.povfilm.org',
+  immersive: 'https://www.immersive.international',
+  gavin: 'https://www.gavinelzinga.com',
+  jhong: '#',
+  ncheung: '#',
 };
 
 // ✏️ EDIT: project details — also used on Home (Featured Work), Projects and "Next project".
@@ -20,7 +22,7 @@ export const meta = {
   slug: 'flow-state', // URL: /work/flow-state
   number: '02',
   title: 'Flow State',
-  description: 'An immersive exhibit pilot led by POV Film with Immersive and TMU, bringing professionals from film, design, architecture and interior design together for one night.',
+  description: 'An immersive exhibit pilot led by POV Film with Immersive, and TMU. Bringing professionals from film, design, architecture and interior design together for an immersive exhibit.',
   short: 'A one-night immersive exhibit pilot by POV Film, Immersive and TMU.', // shown instead of `description` on phones (Home rows)
   role: 'Co-Brand Designer &\nJr. Project Coordinator', // "\n" = line break on Home/Projects rows
   year: '2026',
@@ -34,7 +36,7 @@ export const meta = {
     {
       label: 'Team',
       wide: true,
-      value: <><a href={LINKS.povFilm}>POV Film</a>, <a href={LINKS.immersive}>Immersive International</a>,{'\n'}Jessy Hong, Natalie Cheung{'\n'}& <a href={LINKS.gavin}>Gavin Elzinga</a></>,
+      value: <><a href={LINKS.povFilm}>POV Film</a>, <a href={LINKS.immersive}>Immersive International</a>,{'\n'}<a href={LINKS.jhong}>Jessy Hong</a>, <a href={LINKS.ncheung}>Natalie Cheung</a>{'\n'}& <a href={LINKS.gavin}>Gavin Elzinga</a></>,
     },
     { label: 'Tools', value: 'Illustrator, Photoshop, Figma, Google Sheets, Google Slides & Slack' },
   ],
@@ -51,12 +53,12 @@ export default function FlowState() {
     <CaseStudyLayout meta={meta}>
       {/* ---------- 01 · The Challenge ---------- */}
       <CsBlock n="01" label="THE CHALLENGE" title="Can you transform a space into an immersive exhibit, in 10 weeks?">
-        <p className="pdl-t-lead">How could a team made up of young professionals and seasoned veterans transform an existing space into a compelling immersive exhibit in 10 weeks? The team included professionals from disciplines like film and television, design, architecture, and interior design. The challenge was not only to create an engaging one-night experience, but also to test how cross-industry collaboration could bring diverse expertise together under tight production constraints.</p>
+        <p className="pdl-t-lead">How could a team made up of young professionals and veterans transform an existing space into a compelling immersive exhibit in 10 weeks? The team included professionals from disciplines like film and television, design, architecture, and interior design. The challenge was not only to create an engaging one-night experience, but also to test how cross-industry collaboration could bring diverse expertise together under tight production constraints.</p>
       </CsBlock>
 
       {/* ---------- 02 · Solution ---------- */}
       <CsBlock cls="cs-solution" n="02" label="Solution" title="Introducing... Flow State, an immersive exhibit initiative">
-        <p className="pdl-t-lead">Led by POV Film with help from Immersive and TMU, young professionals and seasoned veterans came together to pilot cross-industry collaboration. The team brought creatives from film and television, design, architecture and interior design together to build an immersive exhibit for one night. The project also aimed to raise awareness for underrepresented communities.</p>
+        <p className="pdl-t-lead">Led by POV Film and with the help of Immersive and TMU. I came to be part of the team in the pilot of the immersive media program. The team brought creatives from film and television, design, architecture and interior design together to build an immersive exhibit for one night. The project also aimed to raise awareness for underrepresented creatives and native communities.</p>
         <div><Button href={LINKS.video}>Watch Video</Button></div>
       </CsBlock>
       {/* ✏️ IMAGES: wide="/images/flow-state/solution-wide.jpg" left="…" right="…" */}
@@ -75,7 +77,7 @@ export default function FlowState() {
 
       {/* ---------- 04 · Reflection ---------- */}
       <CsBlock cls="cs-reflection" n="04" label="Reflection" title="What would I do differently?">
-        <p className="pdl-t-lead">If I worked with this team again, I would take the initiative further. Knowing everyone’s working styles and strengths, we could build a more refined and ambitious experience, and improve not only the venue and audience experience but also the processes and resources that support the people making the work.</p>
+        <p className="pdl-t-lead">Now that I know everyone’s working styles and strengths, I believe we could build a more refined and ambitious experience, and improve not only the processes and our work. But also, the venue and audience experience.</p>
       </CsBlock>
 
       {/* ---------- In Depth (blue band) ---------- */}
