@@ -154,8 +154,8 @@ export default function About() {
         <div className="about-copy">
           <p className="eyebrow pdl-mono pdl-t-eyebrow">[about me]</p>
           {/* ✏️ EDIT: heading + bio */}
-          <h1 className="pdl-t-display">Meet your new designer,<br /><span className="pdl-serif" style={{ color: 'var(--blue)', letterSpacing: '-0.68px' }}>David Leon A.</span></h1>
-          <p className="pdl-t-lead">Originally from Colombia. (He doesn’t like coffee.) Designer by profession and storyteller by heart. He enjoys meeting new folks, working out, or enjoying a great film. Fluent in Spanish, English, and Portuguese, dabbling in French.</p>
+          <h1 className="pdl-t-display">Meet your new designer,<br/> <span className="pdl-serif" style={{ color: 'var(--blue)', letterSpacing: '-0.70px' }}>David Leon</span></h1>
+          <p className="pdl-t-lead">Based in Toronto, Made in Colombia. Designer by profession and storyteller by heart. He enjoys meeting new folks, working out, or enjoying a great film. Fluent in Spanish, English, and Portuguese, dabbling in French.</p>
           <div className="about-cta" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <Button href={asset(resumeUrl) || '#'} target="_blank" rel="noopener">Resume</Button>
             <a href="/work" className="pdl-t-meta link-meta" style={{ alignSelf: 'center' }}>See Projects</a>
@@ -169,7 +169,7 @@ export default function About() {
           {/* ✏️ EDIT: heading + intro */}
           <p className="eyebrow pdl-mono pdl-t-eyebrow">[get to know me]</p>
           <h2 className="pdl-t-section meet-title">What does<br /><span className="pdl-serif" style={{ color: 'var(--blue)', whiteSpace: 'nowrap' }}>he like?</span></h2>
-          <p className="pdl-t-lead meet-lead">A look at what I like to do whenever I’m not at work or at the gym working out.</p>
+          <p className="pdl-t-lead meet-lead">A look at hat I like to do whenever I’m not at work or at the gym working out.</p>
         </div>
         <div className="meet-grid">{LIKES.map((d) => <MeetCard key={d.k} {...d} />)}</div>
       </section>
