@@ -21,8 +21,8 @@ import { asset } from '../lib/asset.js';
 // ✏️ EDIT: the two blue italic phrases in the headline. They type out one after the other.
 const TYPE_A = 'products and stories';
 const TYPE_B = 'make a\u00a0difference.'; // \u00a0 keeps "a difference." on one line
-const TYPE_PAUSE = 6;    // ticks to wait between the two phrases
-const TYPE_SPEED = 45;   // ms per letter (whole headline types in ~2.3s)
+const TYPE_PAUSE = 8;    // ticks to wait between the two phrases
+const TYPE_SPEED = 58;   // ms per letter (whole headline types in ~2.3s)
 const TYPE_DELAY = 150;  // ms before typing starts
 
 /** Typewriter: untyped letters stay in place (invisible) so the headline never reflows. */
