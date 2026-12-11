@@ -1,20 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Button } from './GlobalComponents.jsx';
 import { navLinks } from '../data/site.js';
 import { asset } from '../lib/asset.js';
 
-/** Top bar: logo (left) · menu button (right). Logo: public/images/logo.svg */
-function Bar({ button }) {
+/** Light/dark switch. Shows the theme you would switch TO: moon in light, sun in dark. */
+function ThemeToggle({ theme, onToggle }) {
+  const isLight = theme === 'light';
+  const label = isLight ? 'Switch to dark theme' : 'Switch to light theme';
+  return (
+    <button type="button" className="pdl-iconbtn theme-toggle" aria-label={label} title={label} onClick={onToggle}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {isLight
+          ? <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+          : <><circle cx="12" cy="12" r="4.25" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></>}
+      </svg>
+    </button>
+  );
+}
+
+/** Top bar: logo (left) · theme toggle (middle) · menu button (right). Logo: public/images/logo.svg */
+function Bar({ toggle, button }) {
   return (
     <div className="pdl-nav-bar">
       <a href="/" aria-label="Home" className="pdl-logo"></a>
+      {toggle}
       {button}
     </div>
   );
 }
 
-/** Sticky header + full-screen menu (with the light/dark theme toggle at the bottom). */
+/** Sticky header + full-screen menu. The theme toggle sits in the bar of both. */
 export default function Navbar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   // After closing, the menu button sits under the pointer; keep its plain 3-line look until the pointer leaves it.
@@ -37,10 +52,13 @@ export default function Navbar({ theme, onToggleTheme }) {
 
   const isCurrent = (href) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/'));
 
+  const toggle = <ThemeToggle theme={theme} onToggle={onToggleTheme} />;
+
   return (
     <>
       <header className="pdl-wrap site-header">
         <Bar
+          toggle={toggle}
           button={
             <button ref={openRef} type="button" className={'pdl-iconbtn' + (justClosed ? ' just-closed' : '')} aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} onPointerLeave={() => setJustClosed(false)}>
               <span className="pdl-menuicon" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -52,6 +70,7 @@ export default function Navbar({ theme, onToggleTheme }) {
         <div role="dialog" aria-modal="true" aria-label="Site menu" className="pdl-overlay">
           <div className="pdl-wrap">
             <Bar
+              toggle={toggle}
               button={
                 <button ref={closeRef} type="button" className="pdl-iconbtn pdl-close" aria-label="Close menu" onClick={close}>
                   <span></span><span></span>
@@ -70,9 +89,6 @@ export default function Navbar({ theme, onToggleTheme }) {
                 ))}
               </ul>
             </nav>
-            <div className="theme-toggle">
-              <Button variant="outline" onClick={onToggleTheme}>{theme === 'light' ? 'Dark theme' : 'Light theme'}</Button>
-            </div>
           </div>
         </div>
       )}

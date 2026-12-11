@@ -274,7 +274,7 @@ Three newer layers sit at the end of the file and override the sections above: *
 - **Font:** put the font file (`.woff2`) in `public/fonts/`, add or edit an `@font-face` in §1, then change `--font-sans` (main font) or `--font-display` (italic accent) in §3.
 - **Text sizes:** §3. Sizes are fluid `clamp(min, …, max)` values. Change the first and last px numbers.
 - **More or less space between sections:** §5 → `--pace` (`0.6` tight · `1` standard · `1.5` airy).
-- **Dark mode** is the "Dark theme" button inside the menu. Its colours are the `[data-theme="dark"]` block in §2.
+- **Dark mode** is the moon/sun icon in the middle of the navbar. Its colours are the `[data-theme="dark"]` block in §2.
 
 Later rules override earlier ones with the same selector, so when a change doesn't apply, search the file for that class. Another rule further down may be overriding it.
 

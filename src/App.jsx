@@ -37,7 +37,7 @@ export default function App() {
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
 
-  // Light / dark theme (button inside the menu). Remembered between visits.
+  // Light / dark theme (icon in the navbar). Remembered between visits.
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('pdl-theme') || 'light'; } catch { return 'light'; }
   });

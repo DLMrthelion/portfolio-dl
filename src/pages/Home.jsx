@@ -54,14 +54,18 @@ function Hero() {
   return (
     <section className="pdl-wrap hero hero-v2">
       <div className="hero-main">
-        {/* ✏️ EDIT: headline. The blue italic phrases are TYPE_A / TYPE_B above; keep aria-label in sync. */}
-        <h1 className="pdl-t-display" aria-label={`David Leon is a Product Designer that creates ${TYPE_A} that connect people and ${TYPE_B.replace('\u00a0', ' ')}`}>
-          David Leon is a Product Designer that creates <span className="pdl-serif" style={{ color: 'var(--blue)', letterSpacing: '-0.68px' }}>{tw.a}</span>{' '}
-          <span>that connect people and <span className="pdl-serif" style={{ color: 'var(--blue)', letterSpacing: '-0.68px' }}>{tw.b}</span></span>
-        </h1>
+        <div className="hero-title">
+          {/* ✏️ EDIT: eyebrow above the headline */}
+          <p className="eyebrow pdl-mono pdl-t-eyebrow hero-hi">Hi! I’m David Leon</p>
+          {/* ✏️ EDIT: headline. The blue italic phrases are TYPE_A / TYPE_B above; keep aria-label in sync. */}
+          <h1 className="pdl-t-display" aria-label={`I create ${TYPE_A} that connect people and ${TYPE_B.replace('\u00a0', ' ')}`}>
+            I create <span className="pdl-serif" style={{ color: 'var(--blue)', letterSpacing: '-0.68px' }}>{tw.a}</span>{' '}
+            <span>that connect people and <span className="pdl-serif" style={{ color: 'var(--blue)', letterSpacing: '-0.68px' }}>{tw.b}</span></span>
+          </h1>
+        </div>
         <div className="hero-side">
           {/* ✏️ EDIT: side paragraph */}
-          <p className="pdl-t-lead">Product Designer &amp; Storyteller. Graduated from Sheridan College &amp; Toronto Metropolitan University. He’s looking for his next challenge.</p>
+          <p className="pdl-t-lead">Creator, storyteller, &amp; product Designer. Graduated from Sheridan College &amp; Toronto Metropolitan University. Seeking a new Design role for 2027.</p>
           <div className="hero-cta">
             <Button href="/contact" size="md">Chat with Me</Button>
             <a href="#work" onClick={toWork} className="hero-link">My work</a>
@@ -167,7 +171,7 @@ function Position({ t }) {
   return <>{first}{'\n'}<a href={t.url} target="_blank" rel="noopener" className="tq-co">{rest.join(' ')}</a></>;
 }
 
-/**
+/*
  * Phones & tablets (no hover): the card most on screen turns blue (.is-lit) as soon as it
  * is at least 60% visible, and goes back to grey once it leaves (swiped away or scrolled
  * past). Only one card is lit at a time. root: null = the viewport, clipped by the track,

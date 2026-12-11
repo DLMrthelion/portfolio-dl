@@ -58,7 +58,7 @@
 
 /* ==========================================================================
    §2  COLOURS
-   Two themes, switched by <html data-theme="light|dark"> (the button in the menu).
+   Two themes, switched by <html data-theme="light|dark"> (the icon in the navbar).
    Change a value here and it updates everywhere.
    ========================================================================== */
 
@@ -599,7 +599,7 @@ a {
 /* --- Navbar + full-screen menu --- */
 .pdl-nav-bar {
   display: grid;
-  grid-template-columns: auto 1fr; /* logo left · menu button right */
+  grid-template-columns: 1fr auto 1fr; /* logo left · theme toggle middle · menu button right */
   align-items: start;
   padding: var(--nav-pad-y) var(--gutter);
 }
@@ -888,11 +888,24 @@ a:hover {
   text-decoration-thickness: 2px;
   text-underline-offset: .12em;
 }
+/* Moon / sun icon in the middle of the navbar */
 .theme-toggle {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: auto;
-  padding-bottom: 40px;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  justify-self: center;
+  width: 44px;
+  height: 44px;
+  margin-block: -8px; /* keeps the 44px tap area from making the bar taller on phones */
+  color: var(--ink);
+}
+.theme-toggle svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+.theme-toggle:hover {
+  color: var(--blue);
 }
 .pdl-menuicon span {
   transition: transform .35s ease-in-out;
@@ -2956,6 +2969,12 @@ html.has-gl .hero::before { display: none; }
   align-items: stretch;
   padding-bottom: calc(clamp(28px,2.6vw,40px) + 8px); /* space above the divider */
 }
+.hero-v2 {
+  --hero-hi-gap: clamp(16px,1.6vw,24px); /* eyebrow → headline */
+}
+.hero-v2 .hero-hi {
+  margin-bottom: var(--hero-hi-gap);
+}
 .hero-v2 h1 {
   max-width: none;
   font-size: calc(var(--size-display) - 6px); /* 6px smaller than the old hero */
@@ -2967,7 +2986,7 @@ html.has-gl .hero::before { display: none; }
   display: flex;
   flex-direction: column;
   gap: clamp(24px,2.4vw,40px); /* paragraph → buttons */
-  padding-top: .35em;
+  padding-top: calc(.35em + var(--size-eyebrow) + var(--hero-hi-gap)); /* lines up with the headline, not the eyebrow */
 }
 .hero-v2 .hero-side p {
   max-width: 34ch;
