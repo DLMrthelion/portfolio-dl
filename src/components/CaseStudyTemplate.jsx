@@ -52,14 +52,12 @@ export function CaseStudyLayout({ meta, children }) {
       </article>
       <section className="pdl-band cs-next-band">
         <a href={'/work/' + next.slug} className="pdl-wrap cs-next">
-          <span style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <span className="pdl-mono pdl-t-eyebrow">[next project]</span>
-            <span className="cs-next-title">
-              <span className="pdl-serif pdl-t-section">{next.title}</span>
-              <span className="pdl-srow-arrow pdl-t-arrow" aria-hidden="true">→</span>
-            </span>
+          <span className="cs-next-eyebrow pdl-mono pdl-t-eyebrow">[next project]</span>
+          <span className="cs-next-title">
+            <span className="pdl-serif pdl-t-section">{next.title}</span>
+            <span className="pdl-srow-arrow pdl-t-arrow" aria-hidden="true">→</span>
           </span>
-          <span className="pdl-t-body" style={{ maxWidth: 420 }}>{next.description}</span>
+          <span className="cs-next-desc pdl-t-body">{next.description}</span>
         </a>
       </section>
     </>

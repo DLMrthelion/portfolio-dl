@@ -605,8 +605,9 @@ a {
 }
 .pdl-logo {
   display: block;
-  width: 50px;
-  height: 50px;
+  width: 53px; /* 50px of layout + 1.5px each side: the SVG has a clear margin so its edge never gets cut */
+  height: 53px;
+  margin: -1.5px;
   box-sizing: border-box;
   border-radius: 50%;
   border: 1px dashed var(--graphite);
@@ -1586,20 +1587,51 @@ body {
     grid-template-columns: 1fr;
   }
 }
+/* Title + description share one row, centred in the band. The equal 1fr rows above and
+   below keep them in the exact middle; the eyebrow sits in the top one. */
 .cs-next {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,420px);
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 24px;
+  row-gap: 10px;
   text-decoration: none;
-  padding-top: calc((56px) * var(--pace,1));
-  padding-bottom: calc((clamp(72px,6vw,120px)) * var(--pace,1));
+  padding-block: calc((clamp(56px,5vw,96px)) * var(--pace,1));
+}
+.cs-next-eyebrow {
+  grid-area: 1 / 1;
+  align-self: end;
+}
+.cs-next-title {
+  grid-area: 2 / 1;
+}
+.cs-next-desc {
+  grid-area: 2 / 2;
+}
+@media (max-width:809px) {
+  .cs-next {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+  .cs-next-eyebrow,
+  .cs-next-title,
+  .cs-next-desc {
+    grid-area: auto;
+  }
+  .cs-next-desc {
+    margin-top: 14px;
+    max-width: 420px;
+  }
 }
 .cs-next-title {
   display: flex;
   align-items: baseline;
   gap: 24px;
+}
+.cs-next-title .pdl-serif {
+  position: relative;
+  top: .1em; /* the italic serif sits high in its line box; this centres the letters */
 }
 .cs-next-title .pdl-srow-arrow {
   transition: transform .15s;
@@ -2936,9 +2968,9 @@ html.has-gl .hero::before { display: none; }
 
 /* --- Phones: logo, hamburger and close "X" at 30px (kept last so it wins over the 50px defaults) --- */
 @media (max-width: 640px) {
-  .pdl-logo,
   .pdl-menuicon,
   .pdl-close { width: 30px; height: 30px; }
+  .pdl-logo { width: 32px; height: 32px; margin: -1px; }
 }
 
 /* ==========================================================================
