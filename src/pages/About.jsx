@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button, ImageSlot, Services } from '../components/GlobalComponents.jsx';
-import { resumeUrl, socials } from '../data/site.js';
+import { resumeUrl } from '../data/site.js';
 import { asset } from '../lib/asset.js';
 
 /* ==========================================================================
@@ -12,35 +12,30 @@ import { asset } from '../lib/asset.js';
 // ✏️ EDIT: your portrait (4:5). Leave '' for the grey placeholder.
 const PORTRAIT = { image: '', alt: 'Portrait of David Leon' };
 
-// Letterboxd address comes from the socials list in src/data/site.js.
-const LETTERBOXD = socials.find((s) => s.label === 'Letterboxd')?.href || '#';
-
-// ✏️ EDIT: "What does he like?" cards. `cover` is optional, e.g. '/images/about/movie-1.jpg'.
+// ✏️ EDIT: "What does he like?" rows (top to bottom). `cover` is optional, e.g. '/images/about/movie-1.jpg'.
+//   Music (vinyl: true) shows each album as a record with a small play button on its sleeve.
+//   To make it play, put the MP3 in public/audio/ and write e.g. audio: '/audio/getz-gilberto.mp3'.
+//   Until an album has a file, its button is dimmed and says "preview coming soon".
 const LIKES = [
   {
+    k: 'Music',
+    vinyl: true,
+    items: [
+      { title: 'Getz/Gilberto', cover: '/images/about/album1.webp', audio: '' },
+      { title: '2Pac Greatest hits', cover: '/images/about/album2.webp', audio: '' },
+      { title: 'Biggie Ready to die', cover: '/images/about/album3.webp', audio: '' },
+      { title: 'La ley del todo', cover: '/images/about/album4.webp', audio: '' },
+      { title: 'Pazciencia', cover: '/images/about/album5.webp', audio: '' },
+    ],
+  },
+  {
     k: 'Movies',
-    n: '01',
-    blurb: <>Here are some of the top movies from what I’ve watched so far.</>,
-    note: <><a href={LETTERBOXD} target="_blank" rel="noopener noreferrer">Check my Letterboxd</a><br /><span className="meet-sm">(Hidden gems? Message me.)</span></>,
     items: [
       { title: 'Cinema Paradiso', cover: '/images/about/Poster1.webp' },
       { title: 'Inglourious Basterds', cover: '/images/about/Poster2.webp' },
       { title: 'La vita è bella', cover: '/images/about/Poster3.webp' },
       { title: 'La La Land', cover: '/images/about/Poster4.webp' },
       { title: 'Cyberpunk', cover: '/images/about/Poster5.webp' },
-    ],
-  },
-  {
-    k: 'Music',
-    n: '02',
-    blurb: <>From Spanish trap, rap, and cumbia, to Sinatra and Andrea Bocelli. From Biggie, 2pac, & Ice Cube to Mademoiselle Edith Piaf and Joe Dassin to Stan Getz.</>,
-    note: <><a href="#" target="_blank" rel="noreferrer">Check my Spotify</a><br /><span className="meet-sm">(Taking song suggestions! Message me.)</span></>,
-    items: [
-      { title: 'Getz/Gilberto', cover: '/images/about/album1.webp' },
-      { title: '2Pac Greatest hits', cover: '/images/about/album2.webp' },
-      { title: 'Biggie Ready to die', cover: '/images/about/album3.webp' },
-      { title: 'La ley del todo', cover: '/images/about/album4.webp' },
-      { title: 'Pazciencia', cover: '/images/about/album5.webp' },
     ],
   },
 ];
@@ -58,30 +53,70 @@ const LINES = [
   { q: '“I knew it was a great mistake for a man like me to fall in love. A great mistake.”', who: 'Jay Gatsby', where: 'The Great Gatsby, 2013', l: true, reply: ['“I still be a great man if I could only forget that I once lost Daisy.”', '“But my life, old sport, my life has got to be like this...”'] },
 ];
 
-/* ------------------------- "What does he like?" card ------------------------ */
+/* ------------------------- "What does he like?" row ------------------------ */
 
-function MeetCard({ k, n, blurb, note, items }) {
+const PlayIcon = ({ on }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">{on ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 5.5v13l10.5-6.5z" />}</svg>
+);
+
+/** One row: title on the left, carousel on the right. Music (vinyl) adds record sleeves + MP3 play buttons. */
+function MeetRow({ k, items, vinyl }) {
   const [i, setI] = useState(0);
+  const [playing, setPlaying] = useState(-1); // index of the album playing, -1 = none
+  const player = useRef(null);
   const m = items.length;
   const go = (d) => setI((x) => (x + d + m) % m);
+  useEffect(() => () => player.current && player.current.pause(), []); // stop the music when leaving the page
+
+  // Play / pause one album's MP3. Starting another album stops the first.
+  const toggle = (j) => {
+    if (!items[j].audio) return; // no MP3 yet
+    let a = player.current;
+    if (!a) {
+      a = player.current = new Audio();
+      a.addEventListener('ended', () => setPlaying(-1));
+    }
+    if (playing === j) { a.pause(); setPlaying(-1); return; }
+    a.src = asset(items[j].audio);
+    a.play().then(() => setPlaying(j)).catch(() => setPlaying(-1));
+  };
+
   return (
-    <div className="meet-card">
+    <div className={'meet-row' + (vinyl ? ' is-vinyl' : '')}>
       <div className="meet-head">
-        <span className="pdl-mono pdl-t-eyebrow">{n}</span>
         <h3 className="meet-k">{k}</h3>
-        <p className="meet-p">{blurb}</p>
-        {note && <p className="meet-p meet-note">{note}</p>}
       </div>
       <div className="meet-inner">
         <div className="meet-track" style={{ '--i': i }}>
-          {items.map((it, j) => (
-            <button type="button" key={j} className={'meet-item' + (j === i ? ' on' : '')} onClick={() => setI(j)} aria-label={it.title}>
-              <span className="slot meet-cover">
-                {it.cover ? <img src={asset(it.cover)} alt="" loading="lazy" /> : <span className="pdl-mono pdl-t-index">Cover</span>}
-              </span>
-              <span className="meet-cap pdl-mono pdl-t-eyebrow">{it.title}</span>
-            </button>
-          ))}
+          {items.map((it, j) => {
+            const cls = 'meet-item' + (j === i ? ' on' : '') + (j === playing ? ' is-playing' : '');
+            if (!vinyl) {
+              return (
+                <button type="button" key={j} className={cls} onClick={() => setI(j)} aria-label={it.title}>
+                  <span className="slot meet-cover">
+                    {it.cover ? <img src={asset(it.cover)} alt="" loading="lazy" /> : <span className="pdl-mono pdl-t-index">Cover</span>}
+                  </span>
+                  <span className="meet-cap pdl-mono pdl-t-eyebrow">{it.title}</span>
+                </button>
+              );
+            }
+            return (
+              <div key={j} className={cls}>
+                <button type="button" className="meet-pick" onClick={() => setI(j)} aria-label={it.title}>
+                  <span className="vinyl">
+                    <span className="vinyl-disc"><span className="vinyl-spin">{it.cover && <img src={asset(it.cover)} alt="" loading="lazy" />}</span></span>
+                    <span className="slot vinyl-sleeve">{it.cover && <img src={asset(it.cover)} alt="" loading="lazy" />}</span>
+                  </span>
+                  <span className="meet-cap pdl-mono pdl-t-eyebrow">{it.title}</span>
+                </button>
+                <button type="button" className={'vinyl-play' + (it.audio ? '' : ' is-empty')} onClick={() => toggle(j)}
+                  aria-disabled={!it.audio || undefined} title={it.audio ? undefined : 'Preview coming soon'}
+                  aria-label={it.audio ? (j === playing ? 'Pause ' : 'Play ') + it.title : it.title + ': preview coming soon'}>
+                  <PlayIcon on={j === playing} />
+                </button>
+              </div>
+            );
+          })}
         </div>
         <div className="meet-ctrl">
           <button type="button" className="meet-arrow" onClick={() => go(-1)} aria-label={'Previous ' + k}>←</button>
@@ -155,7 +190,7 @@ export default function About() {
           <p className="eyebrow pdl-mono pdl-t-eyebrow">[about me]</p>
           {/* ✏️ EDIT: heading + bio */}
           <h1 className="pdl-t-display">Meet your new designer,<br/> <span className="pdl-serif" style={{ color: 'var(--blue)', letterSpacing: '-0.70px' }}>David Leon</span></h1>
-          <p className="pdl-t-lead">Based in Toronto, Made in Colombia. Designer by profession and storyteller by heart. He enjoys meeting new folks, working out, or enjoying a great film. Fluent in Spanish, English, and Portuguese, dabbling in French.</p>
+          <p className="pdl-t-lead">Based in Toronto, Made in Colombia. Designer by profession and storyteller by heart, I enjoy meeting new people, working out, and enjoying a great film. Fluent in Spanish, English, and Portuguese, dabbling in French.</p>
           <div className="about-cta" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <Button href={asset(resumeUrl) || '#'} target="_blank" rel="noopener">Resume</Button>
             <a href="/work" className="pdl-t-meta link-meta" style={{ alignSelf: 'center' }}>See Projects</a>
@@ -169,9 +204,9 @@ export default function About() {
           {/* ✏️ EDIT: heading + intro */}
           <p className="eyebrow pdl-mono pdl-t-eyebrow">[get to know me]</p>
           <h2 className="pdl-t-section meet-title">What does<br /><span className="pdl-serif" style={{ color: 'var(--blue)', whiteSpace: 'nowrap' }}>he like?</span></h2>
-          <p className="pdl-t-lead meet-lead">A look at hat I like to do whenever I’m not at work or at the gym working out.</p>
+          <p className="pdl-t-lead meet-lead">A look at what I like to do whenever I’m not at work or at the gym working out.</p>
         </div>
-        <div className="meet-grid">{LIKES.map((d) => <MeetCard key={d.k} {...d} />)}</div>
+        <div className="meet-grid">{LIKES.map((d) => <MeetRow key={d.k} {...d} />)}</div>
       </section>
 
       <IconicLines />

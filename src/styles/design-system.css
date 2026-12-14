@@ -1455,7 +1455,7 @@ body {
   color: inherit;
 }
 .pcard-cover {
-  aspect-ratio: 16/7;
+  aspect-ratio: 16/9;
   width: 100%;
 }
 .pcard-row {
@@ -1524,7 +1524,7 @@ body {
   color: var(--ink);
 }
 .cs-cover {
-  aspect-ratio: 16/7;
+  aspect-ratio: 16/9;
   width: 100%;
 }
 .cs-meta {
@@ -2345,28 +2345,40 @@ body {
   max-width: 560px;
   text-wrap: pretty;
 }
+/* Rows without boxes: Music on top, Movies below, a thin grey line between them.
+   Each row: number + title (left) · carousel (right). Phones: stacked. */
 .meet-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr));
-  gap: clamp(16px,1.6vw,28px);
-  align-items: stretch;
-}
-.meet-card {
-  border: 1px solid var(--ink);
-  border-radius: 15px;
-  overflow: hidden;
-  background: var(--white);
   display: flex;
   flex-direction: column;
+}
+.meet-row {
+  display: grid;
+  grid-template-columns: minmax(0,180px) minmax(0,1fr);
+  column-gap: clamp(24px,3vw,56px);
+  row-gap: 20px;
+  padding-block: clamp(48px,5vw,88px);
+}
+.meet-row:first-child {
+  padding-top: 0;
+}
+.meet-row:last-child {
+  padding-bottom: 0;
+}
+.meet-row + .meet-row {
+  border-top: 1px solid color-mix(in srgb, var(--graphite) 35%, transparent);
+}
+@media (max-width:640px) {
+  .meet-row {
+    grid-template-columns: 1fr;
+  }
+}
+.meet-row {
+  --item-w: 193.6px; /* movie posters (176px + 10%) */
 }
 .meet-head {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 26px 26px 20px;
-  height: 300px;
-  overflow: hidden;
-  flex: none;
 }
 .meet-k {
   margin: 0;
@@ -2378,26 +2390,22 @@ body {
   letter-spacing: -1.14px;
   color: var(--blue);
 }
-.meet-p {
-  margin: 0;
-  max-width: 380px;
-  text-wrap: pretty;
-}
 .meet-inner {
   overflow: hidden;
-  padding-bottom: 26px;
+  /* room above for the lifted / enlarged item, pulled back up so the row stays aligned */
+  margin-top: -18px;
+  padding-top: 18px;
 }
 .meet-track {
   display: flex;
   gap: 16px;
-  padding: 0 26px;
-  transform: translateX(calc(var(--i) * -176px));
+  transform: translateX(calc(var(--i) * -1 * (var(--item-w,160px) + 16px)));
   transition: transform .4s ease;
 }
 .meet-item {
   all: unset;
   box-sizing: border-box;
-  flex: 0 0 160px;
+  flex: 0 0 var(--item-w,160px);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -2405,9 +2413,11 @@ body {
   opacity: .45;
   transition: opacity .25s,transform .25s;
 }
-.meet-item:hover,
 .meet-item.on {
   opacity: 1;
+}
+@media (hover:hover) {
+  .meet-item:hover { opacity: 1; }
 }
 .meet-item.on {
   transform: translateY(-4px);
@@ -2431,7 +2441,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 22px 26px 0;
+  padding: 22px 0 0;
 }
 .meet-arrow {
   all: unset;
@@ -2446,6 +2456,11 @@ body {
   font-size: 18px;
   cursor: pointer;
   transition: background .15s,color .15s,border-color .15s;
+}
+.meet-row .meet-arrow { /* About rows: 2% smaller than the shared 44px arrows */
+  width: calc(44px * .98);
+  height: calc(44px * .98);
+  font-size: calc(18px * .98);
 }
 .meet-arrow:hover {
   background: var(--blue);
@@ -2480,6 +2495,168 @@ body {
     transition: none;
   }
 }
+
+/* --- About › Music row: albums as vinyl records (About.jsx → MeetRow vinyl) ---
+   Square sleeve with the record tucked behind it. Hover: the record grows a little and the
+   disc slides out to the right and spins. The small round button on the sleeve plays the MP3;
+   while it plays the disc stays out and keeps spinning. */
+.meet-row.is-vinyl {
+  --item-w: 340px;   /* sleeve + the part of the disc that slides out (36% of the sleeve) */
+  --sleeve: 250px;
+}
+.is-vinyl .meet-item {
+  position: relative;
+  cursor: default;
+  transform-origin: 0 100%; /* grow up and to the right, so the left edge never gets cut */
+  transition: opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.is-vinyl .meet-item:has(:focus-visible),
+.is-vinyl .meet-item.is-playing {
+  opacity: 1;
+}
+/* Hover effects only where there is a real pointer (not on phones/tablets, where a tap would leave them stuck). */
+@media (hover:hover) {
+  .is-vinyl .meet-item:hover { opacity: 1; transform: scale(1.05); }
+  .is-vinyl .meet-item.on:hover { transform: translateY(-4px) scale(1.05); }
+  .meet-item:hover .vinyl-disc { transform: translateX(36%); }
+  .meet-item:hover .vinyl-spin { animation: vinylSpin 1.8s linear infinite; }
+  .meet-item:hover .vinyl-play { opacity: 1; }
+}
+.meet-pick {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+}
+.meet-pick:focus-visible,
+.vinyl-play:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.vinyl {
+  position: relative;
+  display: block;
+  width: var(--sleeve);
+  aspect-ratio: 1;
+}
+.vinyl-sleeve {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border-radius: 3px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.28);
+}
+.vinyl-sleeve::after { /* shrink-wrap shine */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,0) 38%, rgba(255,255,255,0) 68%, rgba(255,255,255,.1));
+  pointer-events: none;
+}
+.vinyl-disc {
+  position: absolute;
+  top: 4%;
+  left: 4%;
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), 0 6px 16px rgba(0,0,0,.3);
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.meet-item:has(:focus-visible) .vinyl-disc,
+.meet-item.is-playing .vinyl-disc {
+  transform: translateX(36%);
+}
+.vinyl-disc::after { /* light catching the grooves; stays still while the disc spins */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, transparent 0 6%, rgba(255,255,255,.13) 12%, transparent 20% 56%, rgba(255,255,255,.09) 62%, transparent 70%);
+  pointer-events: none;
+}
+.vinyl-spin {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #161616 0 1px, #0a0a0a 1px 2.5px);
+}
+.vinyl-spin img { /* centre label = the album cover */
+  position: absolute;
+  top: 31%;
+  left: 31%;
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.vinyl-spin::after { /* spindle hole */
+  content: '';
+  position: absolute;
+  top: 48.5%;
+  left: 48.5%;
+  width: 3%;
+  height: 3%;
+  border-radius: 50%;
+  background: #e9e4db;
+}
+.is-playing .vinyl-spin {
+  animation: vinylSpin 1.8s linear infinite; /* 33⅓ rpm */
+}
+@keyframes vinylSpin {
+  to { transform: rotate(360deg); }
+}
+.vinyl-play { /* small play / pause button on the sleeve's bottom-left corner */
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 2;
+  left: 10px;
+  top: calc(var(--sleeve) - 46px);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(13,13,13,.72);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .2s,background .15s;
+}
+.vinyl-play:not(.is-empty):hover {
+  background: var(--blue);
+}
+.vinyl-play.is-empty { /* no MP3 yet */
+  cursor: default;
+  color: rgba(255,255,255,.55);
+}
+.vinyl-play svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.meet-item:has(:focus-visible) .vinyl-play,
+.is-playing .vinyl-play {
+  opacity: 1;
+}
+/* Phones & tablets (no hover): no hover state; every play button is always visible.
+   Arrows + dots stay for moving through the records. */
+@media (hover:none) {
+  .vinyl-play { opacity: 1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vinyl-disc,
+  .vinyl-play { transition: none; }
+  .is-vinyl .meet-item:hover { transform: none; }
+  .is-vinyl .meet-item.on:hover { transform: translateY(-4px); }
+  .meet-item:hover .vinyl-spin,
+  .is-playing .vinyl-spin { animation: none !important; }
+}
+
 .abx {
   margin-block: 30px;
   padding-bottom: calc((clamp(72px,8vw,160px)) * var(--pace,1));
@@ -2630,15 +2807,6 @@ body {
 }
 .abx-ask.sq {
   border-radius: 0;
-}
-.meet-note {
-  margin-top: 12px!important;
-}
-.meet-sm {
-  font-size: .875rem;
-}
-.meet-note a:hover {
-  color: var(--blue);
 }
 .abx-ask.l {
   align-self: flex-start;
@@ -3233,4 +3401,179 @@ html.has-gl .hero::before { display: none; }
     margin-top: 16px;
     text-align: left;
   }
+}
+
+
+/* ==========================================================================
+   §20  PROJECT COVERS (src/components/ProjectCover.jsx)
+   Layered Figma covers (1920×1080). Default = black & white; card hover / keyboard
+   focus / .is-active (touch: card on screen) = colour + motion; .is-static (case study
+   top) = colour only. Layers are placed in Figma px: --px is 1/1920 of the cover width.
+   ========================================================================== */
+.pcover {
+  --px: calc(100cqw / 1920);
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --t: .6s;
+  --mono: #EAE8E8;                 /* logo colour in the B&W state */
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pcover > *,
+.pc-fg-logo > * {
+  position: absolute;
+  left: calc(var(--x) * var(--px));
+  top: calc(var(--y) * var(--px));
+  width: calc(var(--w) * var(--px));
+  height: calc(var(--h) * var(--px));
+}
+.pc-clip { overflow: hidden; }
+.pc-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter var(--t) var(--ease), transform var(--t) var(--ease);
+}
+.pc-mark {
+  background-color: var(--mono);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: background-color var(--t) var(--ease), transform var(--t) var(--ease), opacity var(--t) var(--ease);
+}
+.pc-mark.has-mono { opacity: 0; } /* colour drawing, hidden until active (the B&W one shows) */
+.pcover:is(.is-active, .is-static) .pc-mark.has-mono,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-mark.has-mono { opacity: 1; }
+.pcover:is(.is-active, .is-static) .pc-mark-mono,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-mark-mono { opacity: 0; }
+
+/* Instructo: two photos, a light shade, wordmark + icon */
+.pcover-instructo { background: #161616; }
+.pc-in-right { z-index: 1; }
+.pcover > .pc-in-shade {
+  inset: 0;
+  width: auto;
+  height: auto;
+  z-index: 2;
+  background: rgba(22,22,22,.1);
+  transition: opacity var(--t) var(--ease);
+}
+.pc-in-word,
+.pc-in-icon { z-index: 3; }
+
+/* FamiGo: polaroids around the logo */
+.pcover-famigo { background: #2C2C2C; }
+.pcover > .pc-fg-logo { inset: 0; width: auto; height: auto; }
+.pcover > .pc-pol {
+  left: calc((var(--x) - var(--w) / 2) * var(--px));
+  top: calc((var(--y) - var(--h) / 2) * var(--px));
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(8.083 * var(--px));
+  border-radius: calc(3.233 * var(--px));
+  background: #fff;
+  transform: rotate(var(--r)) scaleY(var(--f));
+  translate: 0 0;
+  rotate: 0deg;
+  transition: translate var(--t) var(--ease), rotate var(--t) var(--ease);
+  transition-delay: calc(var(--i) * 30ms);
+}
+.pc-pol.has-shadow {
+  box-shadow: calc(2 * var(--px)) calc(2 * var(--px)) calc(5 * var(--px)) rgba(113,51,17,.1),
+              calc(2 * var(--px)) calc(2 * var(--px)) calc(25 * var(--px)) rgba(116,116,27,.1);
+}
+.pc-pol-photo {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 309/300;
+  overflow: hidden;
+  border-radius: calc(3.233 * var(--px));
+}
+.pc-pol-photo.is-sized {
+  width: calc(var(--bw) * var(--px));
+  height: calc(var(--bh) * var(--px));
+  aspect-ratio: auto;
+}
+.pc-pol-photo.is-tilted {
+  margin-top: calc(6.8 * var(--px));
+  transform: rotate(var(--tilt));
+}
+.pc-pol-photo .pc-photo { transition-delay: calc(var(--i) * 30ms); }
+.pc-photo.pc-crop {
+  position: absolute;
+  max-width: none;
+  object-fit: fill;
+}
+.pc-pol-inner { /* polaroid 5: a rotated photo inside the frame */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(547 * var(--px));
+  height: calc(750 * var(--px));
+  overflow: hidden;
+  transform: translate(-50%,-50%) rotate(-13.78deg);
+}
+.pc-fg-o, .pc-fg-b { transform-origin: 50% 100%; }
+
+/* Flow State: one photo + the wordmark (stays white) */
+.pcover-flow-state { background: #fff; }
+.pc-fs-word { --mono: #fff; }
+
+/* --- Colour: hover, keyboard focus, on screen (touch) and case study top --- */
+.pcover:is(.is-active, .is-static) .pc-photo,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-photo { filter: grayscale(0); }
+.pcover:is(.is-active, .is-static) .pc-in-word,
+.pcover:is(.is-active, .is-static) .pc-in-icon,
+:is(.pcard:hover, .pcard:focus-visible) .pcover :is(.pc-in-word, .pc-in-icon) { background-color: #19B07D; }
+.pcover:is(.is-active, .is-static) .pc-fg-o,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-fg-o { background-color: #FF9C54; }
+.pcover:is(.is-active, .is-static) .pc-fg-b,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-fg-b { background-color: #78BEFF; }
+
+/* --- Motion: hover, keyboard focus and on screen (touch) only --- */
+.pcover.is-active .pc-photo,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-photo { transform: scale(1.04); }
+.pcover.is-active .pc-in-left .pc-photo,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-in-left .pc-photo { transform: translateX(-12px) scale(1.04); }
+.pcover.is-active .pc-in-right .pc-photo,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-in-right .pc-photo { transform: translateX(12px) scale(1.04); }
+.pcover.is-active .pc-in-shade,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-in-shade { opacity: .35; }
+.pcover.is-active .pc-in-icon,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-in-icon { transform: translateY(-8px) scale(1.06); }
+.pcover.is-active .pc-in-word,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-in-word { transform: translateY(-4px); }
+.pcover.is-active .pc-pol,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-pol { translate: var(--dx) var(--dy); rotate: var(--dr); }
+.pcover.is-active .pc-fg-smile,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-fg-smile { animation: pcSmile .6s var(--ease) .1s; }
+.pcover.is-active .pc-fs-word,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-fs-word { transform: scale(1.02); }
+@keyframes pcSmile {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(-6%) scale(1.08); }
+  70% { transform: translateY(2%) scale(.98); }
+}
+
+/* Reduced motion: keep the colour change, drop all movement */
+@media (prefers-reduced-motion: reduce) {
+  .pcover * { /* !important beats the (non-important) hover rules whatever their specificity */
+    transform: none !important;
+    translate: none !important;
+    rotate: none !important;
+    animation: none !important;
+  }
+  .pcover .pc-pol { transform: rotate(var(--r)) scaleY(var(--f)) !important; }
+  .pcover .pc-pol-photo.is-tilted { transform: rotate(var(--tilt)) !important; }
+  .pcover .pc-pol-inner { transform: translate(-50%,-50%) rotate(-13.78deg) !important; }
 }

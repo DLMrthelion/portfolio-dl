@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ImageSlot } from './GlobalComponents.jsx';
+import ProjectCover, { COVERS } from './ProjectCover.jsx';
 import { nextProject } from '../data/projects.js';
 import { asset } from '../lib/asset.js';
 
@@ -39,7 +40,9 @@ export function CaseStudyLayout({ meta, children }) {
           <h2 className="cs-title">{meta.title}</h2>
           <p className="pdl-t-lead lead">{meta.description}</p>
         </header>
-        <ImageSlot className="slot cs-cover" label="Cover image · 16:7" image={meta.cover} video={meta.coverVideo} alt={meta.coverAlt} />
+        {COVERS[meta.slug]
+          ? <ProjectCover slug={meta.slug} className="cs-cover" isStatic />
+          : <ImageSlot className="slot cs-cover" label="Cover image · 16:9" image={meta.cover} video={meta.coverVideo} alt={meta.coverAlt} />}
         <dl className="cs-meta">
           {meta.details.map((d) => (
             <div key={d.label} className={d.wide ? 'cs-meta-wide' : undefined}>

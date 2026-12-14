@@ -1,5 +1,6 @@
 import { ImageSlot, SectionHeader } from '../components/GlobalComponents.jsx';
 import { projects, projectLink } from '../data/projects.js';
+import ProjectCover, { COVERS } from '../components/ProjectCover.jsx';
 
 /* ==========================================================================
    PROJECTS PAGE  —  address: /work
@@ -19,7 +20,9 @@ export default function Projects() {
       <section className="pdl-wrap pgrid">
         {projects.map((p) => (
           <a key={p.slug} href={projectLink(p)} className="pcard">
-            <ImageSlot className="slot pcard-cover" label="Cover · 16:7" image={p.cover} alt={p.coverAlt} />
+            {COVERS[p.slug]
+              ? <ProjectCover slug={p.slug} className="pcard-cover" />
+              : <ImageSlot className="slot pcard-cover" label="Cover · 16:9" image={p.cover} alt={p.coverAlt} />}
             <div className="pcard-row">
               <span className="pdl-mono pdl-t-index" style={{ paddingTop: 6 }}>{p.number}</span>
               <span className="pcard-main">

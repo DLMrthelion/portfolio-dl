@@ -147,7 +147,8 @@ Every grey placeholder box on the site can take an image. When an image is set, 
 | **Half-width image in a step** (1200×920) | `<StepImage size="half" image="/images/famigo/flow.jpg" alt="…" />` |
 | **Portrait image in a step** (3:4) | `<StepImage size="portrait" image="…" alt="…" />` |
 | **About portrait** (4:5) | `src/pages/About.jsx` → `PORTRAIT.image` |
-| **Movie / music covers** (2:3) | `src/pages/About.jsx` → `LIKES` → each item's `cover` |
+| **Movie posters** (2:3) / **album covers** (square) | `src/pages/About.jsx` → `LIKES` → each item's `cover` |
+| **Album MP3s** (play button on each record) | put the file in `public/audio/`, then `LIKES` → the album's `audio` |
 | **Testimonial photos** (round, 50 px) | `src/data/site.js` → each testimonial's `avatar` |
 | **Logo** | Replace `public/images/logo.svg` (same file name). In dark mode it's colour-inverted automatically. |
 
@@ -242,7 +243,7 @@ The rule: a piece used on **one** page lives inside that page's file. A piece us
 | `HeroGradient` | `components/HeroGradient.jsx` | WebGL background on Home (CSS fallback in `design-system.css`) |
 | `CustomCursor` | `components/CustomCursor.jsx` | Blue ball cursor, mounted once in `App.jsx` |
 | `Hero`, `FeaturedWork`, `Testimonials` (+ `TestimonialCard`), `Approach` | `pages/Home.jsx` | Home sections |
-| `MeetCard`, `IconicLines` | `pages/About.jsx` | About sections |
+| `MeetRow`, `IconicLines` | `pages/About.jsx` | About sections |
 
 To use a global component in a page: `import { Button, SectionHeader, ImageSlot, Services } from '../components/GlobalComponents.jsx';`
 
