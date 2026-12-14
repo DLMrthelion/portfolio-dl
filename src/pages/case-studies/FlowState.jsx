@@ -53,8 +53,7 @@ export default function FlowState() {
     <CaseStudyLayout meta={meta}>
       {/* ---------- 01 · The Challenge ---------- */}
       <CsBlock n="01" label="THE CHALLENGE" title="Can you transform a space into an immersive exhibit, in 10 weeks?">
-        <p className="pdl-t-lead">How could a team made up of young professionals and veterans transform an existing space into a compelling immersive exhibit in 10 weeks? The team included professionals from disciplines like film and television, design, architecture, and interior design. The challenge was not only to create an engaging one-night experience, but also to test how cross-industry collaboration could bring diverse expertise together under tight production constraints.</p>
-      </CsBlock>
+        <p className="pdl-t-lead">Ten weeks. One space. One night. Young professionals and industry veterans from film, television, design, architecture, and interior design came together to build an immersive exhibit, and to test what cross-industry collaboration can achieve under tight production limits.</p></CsBlock>
 
       {/* ---------- 02 · Solution ---------- */}
       <CsBlock cls="cs-solution" n="02" label="Solution" title="Introducing... Flow State, an immersive exhibit initiative">
