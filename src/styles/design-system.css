@@ -3547,9 +3547,9 @@ html.has-gl .hero::before { display: none; }
 .pcover.is-active .pc-photo,
 :is(.pcard:hover, .pcard:focus-visible) .pcover .pc-photo { transform: scale(1.04); }
 .pcover.is-active .pc-in-left .pc-photo,
-:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-in-left .pc-photo { transform: translateX(-12px) scale(1.04); }
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-in-left .pc-photo { transform: scale(1.04); }
 .pcover.is-active .pc-in-right .pc-photo,
-:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-in-right .pc-photo { transform: translateX(12px) scale(1.04); }
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-in-right .pc-photo { transform: scale(1.04); } /* zoom in place: no split, no gap */
 .pcover.is-active .pc-in-shade,
 :is(.pcard:hover, .pcard:focus-visible) .pcover .pc-in-shade { opacity: .35; }
 .pcover.is-active .pc-in-icon,

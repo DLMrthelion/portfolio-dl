@@ -61,10 +61,11 @@ const box = (x, y, w, h) => ({ '--x': x, '--y': y, '--w': w, '--h': h });
 const mask = (src) => { const u = `url("${asset(src)}")`; return { WebkitMaskImage: u, maskImage: u }; };
 const Img = ({ src, className, style }) => <img className={className} style={style} src={asset(src)} alt="" loading="lazy" decoding="async" />;
 /* A logo as a CSS mask, so its colour can fade. `mono` = a differently drawn B&W version
-   (e.g. an outlined icon) that cross-fades into the colour one. */
-const Mark = ({ src, mono, className, style }) => (
+   (e.g. an outlined icon) that cross-fades into the colour one; `monoStyle` places it
+   when its artwork has a different size. */
+const Mark = ({ src, mono, monoStyle, className, style }) => (
   <>
-    {mono && <span className={'pc-mark pc-mark-mono ' + className} style={{ ...style, ...mask(mono) }} />}
+    {mono && <span className={'pc-mark pc-mark-mono ' + className} style={{ ...(monoStyle || style), ...mask(mono) }} />}
     <span className={'pc-mark ' + (mono ? 'has-mono ' : '') + className} style={{ ...style, ...mask(src) }} />
   </>
 );
@@ -130,7 +131,9 @@ function FlowState() {
   return (
     <>
       <span className="pc-clip" style={box(0, 0, 1920, 1080)}><Img className="pc-photo" src={d + 'flowstate-photo.webp'} /></span>
-      <Mark className="pc-fs-word" style={box(239.25, 422.42, 1454.06, 207.072)} src={d + 'flowstate-wordmark.svg'} mono={d + 'flowstate-wordmark-mono.svg'} />
+      {/* bold (colour) and thin (B&W) wordmarks: same width as before, centred on the same point */}
+      <Mark className="pc-fs-word" style={box(239.25, 436.85, 1454.06, 178.2)} src={d + 'flowstate-wordmark-bolded.svg'}
+        mono={d + 'flowstate-wordmark-mono.svg'} monoStyle={box(249.28, 433.93, 1433.99, 184.06)} />
     </>
   );
 }
