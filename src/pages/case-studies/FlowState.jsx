@@ -68,7 +68,7 @@ export default function FlowState() {
       <CsBlock n="03" label="Outcomes" title="Flow State Impact">
         <div className="cs-outcome-row">
           <div className="cs-outcome-text">
-            <p className="pdl-t-lead">Flow State gathered 300+ invitations, 9 cohorts of students, created an Indigenous youth advisory committee with 11+ members, and was the first stepping stone to the beginning of POV Film’s Immersive media program.</p>
+            <p className="pdl-t-lead">Flow State gathered: 300+ invitations, a first cohort with 9 students, and 8 top professionals. It created an 11-member Indigenous youth advisory committee, and was the first stepping stone to the beginning of POV Film’s Immersive media program.</p>
           </div>
           <Pull>Designed in partnership with Immersive International, the program focuses on upskilling and reskilling equity-seeking creators through a hands-on, mentorship-driven model.</Pull>
           <Metrics items={OUTCOMES} />
