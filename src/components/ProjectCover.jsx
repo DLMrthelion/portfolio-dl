@@ -31,8 +31,8 @@ const POLAROIDS = [
   { x: 1474.53, y: 987.19, w: 381.885, h: 458.262, r: -16.63, shadow: true, dx: 6.8, dy: 5.9, dr: 1, img: 'cover' },
   { x: 1039.15, y: 138.68, w: 359.936, h: 382.343, r: -163.37, flip: true, shadow: true, dx: 2.7, dy: -13.7, dr: 2, img: 'cover' },
   { x: 1392.86, y: 137.72, w: 367.528, h: 396.874, r: -6.57, shadow: true, dx: 7.3, dy: -6.8, dr: 1, img: [-6, 2.73, 123.12, 100.41] },
-  'logo', // the FamiGo logo sits here in the stack: the last polaroid overlaps it
   { x: 608.71, y: 113.14, w: 452.794, h: 471.672, r: -174.3, flip: true, shadow: true, dx: -3.8, dy: -4.6, dr: -2, img: [-26.32, 22.4, 122.9, 87.58], tilt: 1.82 },
+  'logo', // the FamiGo logo paints above every polaroid, so none can ever cover it
 ];
 
 /* FamiGo logo pieces. tone: o = orange, b = blue. */
@@ -85,7 +85,7 @@ function Instructo() {
 function Polaroid({ p, i, src }) {
   const style = {
     ...box(p.x, p.y, p.w, p.h),
-    '--r': p.r + 'deg', '--f': p.flip ? -1 : 1, '--dx': p.dx + 'px', '--dy': p.dy + 'px', '--dr': p.dr + 'deg', '--i': i,
+    '--r': p.r + 'deg', '--f': p.flip ? -1 : 1, '--dx': p.dx, '--dy': p.dy, '--dr': p.dr, '--i': i,
   };
   const photoBox = p.box ? { '--bw': p.box[0], '--bh': p.box[1] } : p.tilt ? { '--tilt': p.tilt + 'deg' } : undefined;
   const crop = Array.isArray(p.img) ? { left: p.img[0] + '%', top: p.img[1] + '%', width: p.img[2] + '%', height: p.img[3] + '%' } : undefined;

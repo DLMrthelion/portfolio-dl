@@ -3482,11 +3482,14 @@ html.has-gl .hero::before { display: none; }
   border-radius: calc(3.233 * var(--px));
   background: #fff;
   transform: rotate(var(--r)) scaleY(var(--f));
-  translate: 0 0;
-  rotate: 0deg;
-  transition: translate var(--t) var(--ease), rotate var(--t) var(--ease);
+  /* default: dispersed outward from the centre; hover gathers them in and enlarges */
+  translate: calc(var(--dx) * 7 * var(--px)) calc(var(--dy) * 7 * var(--px));
+  rotate: calc(var(--dr) * 2deg);
+  scale: 1;
+  transition: translate var(--t) var(--ease), rotate var(--t) var(--ease), scale var(--t) var(--ease);
   transition-delay: calc(var(--i) * 30ms);
 }
+.pcover.is-static > .pc-pol { translate: 0 0; rotate: 0deg; } /* case-study hero: the Figma composition */
 .pc-pol.has-shadow {
   box-shadow: calc(2 * var(--px)) calc(2 * var(--px)) calc(5 * var(--px)) rgba(113,51,17,.1),
               calc(2 * var(--px)) calc(2 * var(--px)) calc(25 * var(--px)) rgba(116,116,27,.1);
@@ -3554,7 +3557,7 @@ html.has-gl .hero::before { display: none; }
 .pcover.is-active .pc-in-word,
 :is(.pcard:hover, .pcard:focus-visible) .pcover .pc-in-word { transform: translateY(-4px); }
 .pcover.is-active .pc-pol,
-:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-pol { translate: var(--dx) var(--dy); rotate: var(--dr); }
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-pol { translate: 0 0; rotate: 0deg; scale: 1.08; }
 .pcover.is-active .pc-fg-smile,
 :is(.pcard:hover, .pcard:focus-visible) .pcover .pc-fg-smile { animation: pcSmile .6s var(--ease) .1s; }
 .pcover.is-active .pc-fs-word,
@@ -3571,6 +3574,7 @@ html.has-gl .hero::before { display: none; }
     transform: none !important;
     translate: none !important;
     rotate: none !important;
+    scale: none !important;
     animation: none !important;
   }
   .pcover .pc-pol { transform: rotate(var(--r)) scaleY(var(--f)) !important; }
