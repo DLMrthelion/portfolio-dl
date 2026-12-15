@@ -21,16 +21,16 @@ const VIDEO = 'https://player.vimeo.com/video/1183789649?h=ac8fe4ebf3';
 
 // ✏️ EDIT: project details — also used on Home (Featured Work), Projects and "Next project".
 export const meta = {
-  slug: 'flow-state', // URL: /work/flow-state
+  slug: 'flowstate', // URL: /work/flowstate
   number: '02',
   title: 'Flow State',
   description: 'An immersive exhibit pilot led by POV Film with Immersive, and TMU. Bringing professionals from film, design, architecture and interior design together for an immersive exhibit.',
   short: 'A one-night immersive exhibit pilot by POV Film, Immersive and TMU.', // shown instead of `description` on phones (Home rows)
   role: 'Co-Brand Designer &\nJr. Project Coordinator', // "\n" = line break on Home/Projects rows
   year: '2026',
-  cover: '', // e.g. '/images/flow-state/cover.jpg' (16:7)
+  cover: '', // e.g. '/images/flowstate/cover.jpg' (16:7)
   coverAlt: '',
-  video: '', // e.g. '/videos/flow-state.mp4' — plays when hovering the row on Home
+  video: '', // e.g. '/videos/flowstate.mp4' — plays when hovering the row on Home
   preview: ['Flow State is an immersive exhibit pilot led by POV Film with Immersive and TMU. A team of young professionals and seasoned veterans from film, design, architecture and interior design transformed an existing space into a one-night experience in 10 weeks.'],
   details: [
     { label: 'Role', value: 'Co-Brand Designer & Jr. Project Coordinator' },
@@ -60,7 +60,7 @@ export default function FlowState() {
       {/* ---------- 02 · Solution ---------- */}
       <CsBlock cls="cs-solution" n="02" label="Solution" title="Introducing... Flow State, an immersive exhibit initiative">
         <p className="pdl-t-lead">Led by POV Film, and with the help of Immersive and TMU I came to be part of the team in the pilot of the immersive media program. The team brought creatives from film and television, design, architecture, and interior design together to build an immersive exhibit for one night. The project also aimed to raise awareness for underrepresented creatives and native communities.</p>
-        <div><Button onClick={() => scrollToId('flow-state-video')}>Watch Video</Button></div>
+        <div><Button href="https://youtu.be/-CNlm5zXBKE" target="_blank" rel="noopener">Watch Video</Button></div>
       </CsBlock>
       {/* ✏️ IMAGES: wide="/images/flow-state/solution-wide.jpg" left="…" right="…" */}
       <SolutionScreens vimeo={VIDEO} videoId="flow-state-video" videoTitle="Flow State video" />
