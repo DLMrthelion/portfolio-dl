@@ -329,7 +329,7 @@ Checked against the code on 14 Nov 2026. Counts come from the rendered pages.
 - [ ] **Resume PDF.** `public/files/` is empty, so all three Resume links (Menu, About, Contact) open a "not found" page. Save the file as `public/files/resume.pdf`.
 - [ ] **Button and team links still set to `'#'`** (they do nothing when clicked):
   - Instructo (`LINKS`): Final Prototype, Final Video
-  - Flow State (`LINKS`): Watch Video, View Study, POV Film, Immersive International, Gavin Elzinga
+  - Flow State (`LINKS`): View Study, POV Film, Immersive International, Gavin Elzinga
   - FamiGO (`LINKS`): Final Prototype, Final Presentation
   - About: "Check my Spotify"
 - [ ] **Project covers** (16:7): Instructo, Flow State, FamiGO. Set `meta.cover` and `meta.coverAlt`. The cover shows on the Projects card and at the top of the case study.

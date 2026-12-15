@@ -1593,6 +1593,7 @@ body {
 /* Vimeo player above the solution screens: full width, 16:9, click to play */
 .cs-video {
   position: relative;
+  scroll-margin-top: 90px; /* keeps the top clear of the sticky header when a button scrolls here */
   aspect-ratio: 16/9;
   margin-top: calc((clamp(32px,3vw,56px)) * var(--pace,1));
   background: #000;

@@ -1,5 +1,5 @@
 import { Button } from '../../components/GlobalComponents.jsx';
-import { CaseStudyLayout, CsBlock, SolutionScreens, Metrics, CaseSteps, CsStep, Figure, StepImage, Pair, Pull } from '../../components/CaseStudyTemplate.jsx';
+import { CaseStudyLayout, CsBlock, SolutionScreens, Metrics, CaseSteps, CsStep, Figure, StepImage, Pair, Pull, scrollToId } from '../../components/CaseStudyTemplate.jsx';
 
 /* ==========================================================================
    CASE STUDY 02 — FLOW STATE      address: /work/flow-state
@@ -8,7 +8,6 @@ import { CaseStudyLayout, CsBlock, SolutionScreens, Metrics, CaseSteps, CsStep, 
 
 // ✏️ EDIT: button / team links ('#' = not set yet)
 const LINKS = {
-  video: '#',
   study: '#',
   povFilm: 'https://www.povfilm.org',
   immersive: 'https://www.immersive.international',
@@ -16,6 +15,9 @@ const LINKS = {
   jhong: '#',
   ncheung: '#',
 };
+
+// ✏️ EDIT: Vimeo player under the Solution text (the Watch Video button scrolls to it)
+const VIDEO = 'https://player.vimeo.com/video/1183789649?h=ac8fe4ebf3';
 
 // ✏️ EDIT: project details — also used on Home (Featured Work), Projects and "Next project".
 export const meta = {
@@ -58,10 +60,10 @@ export default function FlowState() {
       {/* ---------- 02 · Solution ---------- */}
       <CsBlock cls="cs-solution" n="02" label="Solution" title="Introducing... Flow State, an immersive exhibit initiative">
         <p className="pdl-t-lead">Led by POV Film, and with the help of Immersive and TMU I came to be part of the team in the pilot of the immersive media program. The team brought creatives from film and television, design, architecture, and interior design together to build an immersive exhibit for one night. The project also aimed to raise awareness for underrepresented creatives and native communities.</p>
-        <div><Button href={LINKS.video}>Watch Video</Button></div>
+        <div><Button onClick={() => scrollToId('flow-state-video')}>Watch Video</Button></div>
       </CsBlock>
       {/* ✏️ IMAGES: wide="/images/flow-state/solution-wide.jpg" left="…" right="…" */}
-      <SolutionScreens />
+      <SolutionScreens vimeo={VIDEO} videoId="flow-state-video" videoTitle="Flow State video" />
 
       {/* ---------- 03 · Outcomes ---------- */}
       <CsBlock n="03" label="Outcomes" title="Flow State Impact">
