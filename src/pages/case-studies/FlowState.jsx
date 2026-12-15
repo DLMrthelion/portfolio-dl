@@ -57,7 +57,7 @@ export default function FlowState() {
 
       {/* ---------- 02 · Solution ---------- */}
       <CsBlock cls="cs-solution" n="02" label="Solution" title="Introducing... Flow State, an immersive exhibit initiative">
-        <p className="pdl-t-lead">Led by POV Film and with the help of Immersive and TMU. I came to be part of the team in the pilot of the immersive media program. The team brought creatives from film and television, design, architecture and interior design together to build an immersive exhibit for one night. The project also aimed to raise awareness for underrepresented creatives and native communities.</p>
+        <p className="pdl-t-lead">Led by POV Film, and with the help of Immersive and TMU I came to be part of the team in the pilot of the immersive media program. The team brought creatives from film and television, design, architecture, and interior design together to build an immersive exhibit for one night. The project also aimed to raise awareness for underrepresented creatives and native communities.</p>
         <div><Button href={LINKS.video}>Watch Video</Button></div>
       </CsBlock>
       {/* ✏️ IMAGES: wide="/images/flow-state/solution-wide.jpg" left="…" right="…" */}

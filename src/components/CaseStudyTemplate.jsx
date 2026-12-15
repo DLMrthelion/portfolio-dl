@@ -12,7 +12,7 @@ import { asset } from '../lib/asset.js';
    Page skeleton:
      <CaseStudyLayout meta={meta}>          title, cover, Role/Timeline/Team/Tools, "next project"
        <CsBlock n="01" label="THE CHALLENGE" title="…">…</CsBlock>
-       <SolutionScreens wide="…" left="…" right="…" />
+       <SolutionScreens wide="…" left="…" right="…" />   (or layout="tall" tall top bottom, + vimeo="…")
        <CaseSteps>                          sticky progress bar + steps, numbered in page order
          <CsStep label="RESEARCH" title="…" head={<p>intro</p>}>
            <Figure n={1} image="…" caption="…" />
@@ -81,15 +81,44 @@ export function CsBlock({ n, label, eyebrow, title, cls, children }) {
   );
 }
 
-/** Three solution screens under the Solution block: one wide, two half. Each: "/images/…" or { image | video, alt }. */
-export function SolutionScreens({ wide, left, right }) {
+/** Three solution screens under the Solution block: one wide, two half. Each: "/images/…" or { image | video, alt }.
+    layout="tall": a 3:4 image on the left (`tall`) and two stacked 3:2 images on the right (`top`, `bottom`).
+    vimeo: a Vimeo player URL ("https://player.vimeo.com/video/…"), shown 16:9 above the images;
+    its box gets id={videoId} so a button can scroll to it. */
+export function SolutionScreens({ wide, left, right, layout, tall, top, bottom, vimeo, videoId, videoTitle = 'Project video' }) {
   return (
-    <div className="cs-screens">
-      <ImageSlot className="slot wide" label="Solution screen · wide" {...media(wide)} />
-      <ImageSlot className="slot half" label="Solution screen" {...media(left)} />
-      <ImageSlot className="slot half" label="Solution screen" {...media(right)} />
-    </div>
+    <>
+      {vimeo && (
+        <div className="cs-video" id={videoId}>
+          <iframe src={vimeo} title={videoTitle} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowFullScreen />
+        </div>
+      )}
+      {layout === 'tall' ? (
+        <div className="cs-screens is-tall">
+          <ImageSlot className="slot tall" label="Solution screen · 3:4" {...media(tall)} />
+          <div className="cs-screens-stack">
+            <ImageSlot className="slot stacked" label="Solution screen" {...media(top)} />
+            <ImageSlot className="slot stacked" label="Solution screen" {...media(bottom)} />
+          </div>
+        </div>
+      ) : (
+        <div className="cs-screens">
+          <ImageSlot className="slot wide" label="Solution screen · wide" {...media(wide)} />
+          <ImageSlot className="slot half" label="Solution screen" {...media(left)} />
+          <ImageSlot className="slot half" label="Solution screen" {...media(right)} />
+        </div>
+      )}
+    </>
   );
+}
+
+/** Smooth-scroll to an element by id (instant when the visitor prefers reduced motion). */
+export function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
 }
 
 /** Row of big numbers. items: [{ value, head?, text, source?, sourceUrl? }] */

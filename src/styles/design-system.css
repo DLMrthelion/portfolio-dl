@@ -1582,10 +1582,35 @@ body {
 .cs-screens .half {
   aspect-ratio: 4/3;
 }
+/* layout="tall": 3:4 on the left, two stacked images on the right filling the same height */
+.cs-screens.is-tall .tall { aspect-ratio: 3/4; }
+.cs-screens-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.cs-screens-stack .stacked { flex: 1 1 0; min-height: 0; }
+/* Vimeo player above the solution screens: full width, 16:9, click to play */
+.cs-video {
+  position: relative;
+  aspect-ratio: 16/9;
+  margin-top: calc((clamp(32px,3vw,56px)) * var(--pace,1));
+  background: #000;
+  overflow: hidden;
+}
+.cs-video > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.cs-video + .cs-screens { margin-top: 30px; }
 @media (max-width:640px) {
   .cs-screens {
     grid-template-columns: 1fr;
   }
+  .cs-screens-stack .stacked { flex: none; aspect-ratio: 3/2; }
 }
 /* Title + description share one row, centred in the band. The equal 1fr rows above and
    below keep them in the exact middle; the eyebrow sits in the top one. */
