@@ -12,7 +12,7 @@ import { asset } from '../lib/asset.js';
    Page skeleton:
      <CaseStudyLayout meta={meta}>          title, cover, Role/Timeline/Team/Tools, "next project"
        <CsBlock n="01" label="THE CHALLENGE" title="…">…</CsBlock>
-       <SolutionScreens wide="…" left="…" right="…" />   (or layout="tall" tall top bottom, + vimeo="…")
+       <SolutionScreens wide="…" left="…" right="…" />   (or layout="tall" tall top bottom, + embed="…")
        <CaseSteps>                          sticky progress bar + steps, numbered in page order
          <CsStep label="RESEARCH" title="…" head={<p>intro</p>}>
            <Figure n={1} image="…" caption="…" />
@@ -83,17 +83,13 @@ export function CsBlock({ n, label, eyebrow, title, cls, children }) {
 
 /** Three solution screens under the Solution block: one wide, two half. Each: "/images/…" or { image | video, alt }.
     layout="tall": a 3:4 image on the left (`tall`) and two stacked 3:2 images on the right (`top`, `bottom`).
-    vimeo: a Vimeo player URL ("https://player.vimeo.com/video/…"), shown 16:9 above the images;
-    its box gets id={videoId} so a button can scroll to it. */
-export function SolutionScreens({ wide, left, right, layout, tall, top, bottom, vimeo, videoId, videoTitle = 'Project video' }) {
+    embed: a YouTube or Vimeo player URL ("https://www.youtube.com/embed/…"), shown 16:9 above the images;
+    its box gets id={videoId} so a button can scroll to it. `autoplay` starts it once half of it is
+    on screen; the URL needs mute=1, and visitors who prefer reduced motion press play themselves. */
+export function SolutionScreens({ wide, left, right, layout, tall, top, bottom, embed, autoplay, videoId, videoTitle = 'Project video' }) {
   return (
     <>
-      {vimeo && (
-        <div className="cs-video" id={videoId}>
-          <iframe src={vimeo} title={videoTitle} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowFullScreen />
-        </div>
-      )}
+      {embed && <VideoEmbed src={embed} autoplay={autoplay} id={videoId} title={videoTitle} />}
       {layout === 'tall' ? (
         <div className="cs-screens is-tall">
           <ImageSlot className="slot tall" label="Solution screen · 3:4" {...media(tall)} />
@@ -110,6 +106,25 @@ export function SolutionScreens({ wide, left, right, layout, tall, top, bottom, 
         </div>
       )}
     </>
+  );
+}
+
+/** 16:9 YouTube / Vimeo player (see `embed` and `autoplay` above). */
+function VideoEmbed({ src, autoplay, id, title }) {
+  const ref = useRef(null);
+  const [play, setPlay] = useState(false);
+  useEffect(() => {
+    if (!autoplay || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setPlay(true); io.disconnect(); } }, { threshold: 0.5 });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [autoplay]);
+  // A new key swaps the iframe instead of navigating it, which would add a step to the Back button.
+  return (
+    <div className="cs-video" id={id} ref={ref}>
+      <iframe key={play ? 'play' : 'idle'} src={play ? src + (src.includes('?') ? '&' : '?') + 'autoplay=1' : src} title={title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; fullscreen; gyroscope; picture-in-picture; clipboard-write; encrypted-media; web-share" allowFullScreen />
+    </div>
   );
 }
 

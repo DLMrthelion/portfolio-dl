@@ -93,11 +93,22 @@ const HOVER_MQ = '(hover:hover) and (min-width:641px)';
  * One project row. Click/tap opens the project.
  * Desktop & tablet (hover-capable, wider than a phone): hovering opens a preview with the
  * project's video + preview text (from its meta). Phones get no preview.
+ * meta.video = a file in /public ("/videos/x.mp4") or a YouTube embed URL with mute=1. The YouTube
+ * player only exists while the row is hovered, so nothing loads from YouTube before that.
  */
 function HoverProjectRow({ p, last }) {
   const vid = useRef(null);
-  const play = () => { const v = vid.current; if (v && window.matchMedia(HOVER_MQ).matches) { v.currentTime = 0; v.play().catch(() => {}); } };
-  const stop = () => { const v = vid.current; if (v) v.pause(); };
+  const [open, setOpen] = useState(false);
+  const isEmbed = /^https:/.test(p.video || '');
+  const play = () => {
+    if (!window.matchMedia(HOVER_MQ).matches) return;
+    setOpen(true);
+    const v = vid.current;
+    if (v) { v.currentTime = 0; v.play().catch(() => {}); }
+  };
+  const stop = () => { setOpen(false); const v = vid.current; if (v) v.pause(); };
+  // Visitors who prefer reduced motion see the video's still image instead.
+  const autoplay = open && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (
     <li className={'hrow' + (last ? ' hrow-last' : '')} onMouseEnter={play} onMouseLeave={stop} onFocus={play} onBlur={stop}>
       <a href={projectLink(p)} className="pdl-prow">
@@ -116,7 +127,8 @@ function HoverProjectRow({ p, last }) {
       <div className="hrow-panel" aria-hidden="true">
         <div className="hrow-inner">
           <div className="hrow-video">
-            {p.video ? <video ref={vid} src={asset(p.video)} muted loop playsInline preload="metadata"></video> : <span className="pdl-mono pdl-t-index">{p.title} video</span>}
+            {isEmbed ? open && <iframe src={p.video + (autoplay ? '&autoplay=1' : '')} title={p.title + ' video'} tabIndex={-1} allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" />
+              : p.video ? <video ref={vid} src={asset(p.video)} muted loop playsInline preload="metadata"></video> : <span className="pdl-mono pdl-t-index">{p.title} video</span>}
           </div>
           <div className="hrow-copy">
             {(p.preview || []).map((t, i) => (

@@ -52,7 +52,7 @@ export const COVERS = {
   famigo: {
     label: 'FamiGo cover: polaroid photos of a family celebrating together around the FamiGo logo',
   },
-  'flow-state': {
+  flowstate: {
     label: 'Flow State cover: the Flow State banner projected in a gallery, with the Flow State logo',
   },
 };
@@ -138,7 +138,7 @@ function FlowState() {
   );
 }
 
-const ART = { instructo: Instructo, famigo: FamiGo, 'flow-state': FlowState };
+const ART = { instructo: Instructo, famigo: FamiGo, flowstate: FlowState };
 
 /**
  * <ProjectCover slug="famigo" className="pcard-cover" />          → B&W, colour + motion on card hover/focus
