@@ -337,7 +337,7 @@ Checked against the code on 14 Nov 2026. Counts come from the rendered pages.
 
 **Images & media**
 - [ ] **About portrait** (4:5): `PORTRAIT.image` in `src/pages/About.jsx`.
-- [ ] **Home hover videos:** `meta.video` for Instructo, FamiGO. `public/videos/` is empty.
+- [ ] **Home hover videos:** `meta.video` for Instructo, Flow State (YouTube version ready, commented out in its `meta`), FamiGO. `public/videos/` is empty.
 - [ ] **Solution screens:** 3 per project (1 wide + 2 half), 9 in total.
 - [ ] **Step images:**
   - Instructo: 5 wide + 6 half

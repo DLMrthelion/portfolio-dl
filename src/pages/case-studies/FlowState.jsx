@@ -39,7 +39,9 @@ export const meta = {
   year: '2026',
   cover: '', // e.g. '/images/flowstate/cover.jpg' (16:7)
   coverAlt: '',
-  video: VIDEO.replace('controls=1', 'controls=0'), // plays when hovering the row on Home (same video, no controls)
+  video: '', // plays when hovering the row on Home
+  // To bring the YouTube video back on hover, delete the line above and uncomment this one:
+  // video: VIDEO.replace('controls=1', 'controls=0'), // same video, no controls
   preview: ['Flow State is an immersive exhibit pilot led by POV Film with Immersive and TMU. A team of young professionals and seasoned veterans from film, design, architecture and interior design transformed an existing space into a one-night experience in 10 weeks.'],
   details: [
     { label: 'Role', value: 'Co-Brand Designer & Jr. Project Coordinator' },
