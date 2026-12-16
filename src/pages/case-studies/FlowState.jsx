@@ -12,8 +12,8 @@ const LINKS = {
   povFilm: 'https://www.povfilm.org',
   immersive: 'https://www.immersive.international',
   gavin: 'https://www.gavinelzinga.com',
-  jhong: '#',
-  ncheung: '#',
+  jhong: 'https://www.linkedin.com/in/jessyhong/',
+  ncheung: 'https://www.linkedin.com/in/natalie-diane-cheung/',
 };
 
 // ✏️ EDIT: Vimeo player under the Solution text (the Watch Video button scrolls to it)
