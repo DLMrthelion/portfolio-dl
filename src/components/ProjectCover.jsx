@@ -131,7 +131,8 @@ function FlowState() {
   return (
     <>
       <span className="pc-clip" style={box(0, 0, 1920, 1080)}><Img className="pc-photo" src={d + 'flowstate-photo.webp'} /></span>
-      {/* bold (colour) and thin (B&W) wordmarks: same width as before, centred on the same point */}
+      {/* bold (colour) and thin (B&W) wordmarks: the bold SVG's letters are spaced so each sits right over its
+          thin one, so hovering thickens the logo in place. Keep that spacing if either file changes. */}
       <Mark className="pc-fs-word" style={box(239.25, 436.85, 1454.06, 178.2)} src={d + 'flowstate-wordmark-bolded.svg'}
         mono={d + 'flowstate-wordmark-mono.svg'} monoStyle={box(249.28, 433.93, 1433.99, 184.06)} />
     </>

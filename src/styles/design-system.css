@@ -3563,6 +3563,11 @@ html.has-gl .hero::before { display: none; }
 /* Flow State: one photo + the wordmark (stays white) */
 .pcover-flowstate { background: #fff; }
 .pc-fs-word { --mono: #fff; }
+/* Thin → bold without moving: the bold fades in over the thin one, which only then fades out
+   (and is back first on the way out), so the logo never dims in between. */
+.pc-fs-word.pc-mark-mono { transition: opacity .15s linear; }
+.pcover.is-active .pc-fs-word.pc-mark-mono,
+:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-fs-word.pc-mark-mono { transition: opacity .3s linear .3s; }
 
 /* --- Colour: hover, keyboard focus, on screen (touch) and case study top --- */
 .pcover:is(.is-active, .is-static) .pc-photo,
@@ -3592,8 +3597,6 @@ html.has-gl .hero::before { display: none; }
 :is(.pcard:hover, .pcard:focus-visible) .pcover .pc-pol { translate: 0 0; rotate: 0deg; scale: 1.08; }
 .pcover.is-active .pc-fg-smile,
 :is(.pcard:hover, .pcard:focus-visible) .pcover .pc-fg-smile { animation: pcSmile .6s var(--ease) .1s; }
-.pcover.is-active .pc-fs-word,
-:is(.pcard:hover, .pcard:focus-visible) .pcover .pc-fs-word { transform: scale(1.02); }
 @keyframes pcSmile {
   0%, 100% { transform: none; }
   40% { transform: translateY(-6%) scale(1.08); }
