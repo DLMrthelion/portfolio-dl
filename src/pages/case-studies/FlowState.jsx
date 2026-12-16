@@ -1,8 +1,8 @@
 import { Button } from '../../components/GlobalComponents.jsx';
-import { CaseStudyLayout, CsBlock, SolutionScreens, Metrics, CaseSteps, CsStep, Figure, StepImage, Pair, Pull, scrollToId } from '../../components/CaseStudyTemplate.jsx';
+import { CaseStudyLayout, CsBlock, SolutionScreens, Metrics, CaseSteps, CsStep, Figure, StepImage, Pair, Pull } from '../../components/CaseStudyTemplate.jsx';
 
 /* ==========================================================================
-   CASE STUDY 02 — FLOW STATE      address: /work/flow-state
+   CASE STUDY 02 — FLOW STATE      address: /work/flowstate
    Images: public/images/flow-state/  →  write "/images/flow-state/<file>"
    ========================================================================== */
 
@@ -16,8 +16,17 @@ const LINKS = {
   ncheung: 'https://www.linkedin.com/in/natalie-diane-cheung/',
 };
 
-// ✏️ EDIT: Vimeo player under the Solution text (the Watch Video button scrolls to it)
-const VIDEO = 'src="https://www.youtube.com/embed/-CNlm5zXBKE"';
+// ✏️ EDIT: YouTube video under the Solution text. To swap it, change VIDEO_ID (the code after youtu.be/).
+// Player settings (all options: https://developers.google.com/youtube/player_parameters):
+const VIDEO_ID = '-CNlm5zXBKE';
+const VIDEO = `https://www.youtube.com/embed/${VIDEO_ID}?` + [
+  'mute=1',                // start without sound (browsers block autoplay with sound)
+  'loop=1',                // restart at the end, so the suggested-videos end screen never comes up…
+  `playlist=${VIDEO_ID}`,  // …looping one video needs its own ID here too
+  'controls=1',            // 0 = hide the play bar, volume and fullscreen
+  'rel=0',                 // any suggestions come only from the same channel (YouTube can't turn them off)
+  'playsinline=1',         // iPhone: play on the page instead of opening fullscreen
+].join('&');
 
 // ✏️ EDIT: project details — also used on Home (Featured Work), Projects and "Next project".
 export const meta = {
@@ -30,7 +39,9 @@ export const meta = {
   year: '2026',
   cover: '', // e.g. '/images/flowstate/cover.jpg' (16:7)
   coverAlt: '',
-  video: '', // e.g. '/videos/flowstate.mp4' — plays when hovering the row on Home
+  video: '', // plays when hovering the row on Home
+  // To bring the YouTube video back on hover, delete the line above and uncomment this one:
+  // video: VIDEO.replace('controls=1', 'controls=0'), // same video, no controls
   preview: ['Flow State is an immersive exhibit pilot led by POV Film with Immersive and TMU. A team of young professionals and seasoned veterans from film, design, architecture and interior design transformed an existing space into a one-night experience in 10 weeks.'],
   details: [
     { label: 'Role', value: 'Co-Brand Designer & Jr. Project Coordinator' },
@@ -63,7 +74,7 @@ export default function FlowState() {
         <div><Button href="https://youtu.be/-CNlm5zXBKE" target="_blank" rel="noopener">Watch Video</Button></div>
       </CsBlock>
       {/* ✏️ IMAGES: wide="/images/flow-state/solution-wide.jpg" left="…" right="…" */}
-      <SolutionScreens vimeo={VIDEO} videoId="flow-state-video" videoTitle="Flow State video" />
+      <SolutionScreens embed={VIDEO} autoplay videoTitle="Flow State Video Recap" />
 
       {/* ---------- 03 · Outcomes ---------- */}
       <CsBlock n="03" label="Outcomes" title="Flow State Impact">
