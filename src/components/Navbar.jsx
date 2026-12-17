@@ -3,6 +3,8 @@ import { useLocation } from 'react-router-dom';
 import { navLinks } from '../data/site.js';
 import { asset } from '../lib/asset.js';
 
+const FADE_OUT = 200; // ms, same as pdlMenuOut in design-system.css
+
 /** Light/dark switch. Shows the theme you would switch TO: moon in light, sun in dark. */
 function ThemeToggle({ theme, onToggle }) {
   const isLight = theme === 'light';
@@ -34,7 +36,9 @@ export default function Navbar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   // After closing, the menu button sits under the pointer; keep its plain 3-line look until the pointer leaves it.
   const [justClosed, setJustClosed] = useState(false);
-  const close = () => { setOpen(false); setJustClosed(true); };
+  // The menu stays on the page while it fades out, then it is removed.
+  const [closing, setClosing] = useState(false);
+  const close = () => { setOpen(false); setClosing(true); setJustClosed(true); };
   const closeRef = useRef(null);
   const openRef = useRef(null);
   const { pathname } = useLocation();
@@ -50,6 +54,12 @@ export default function Navbar({ theme, onToggleTheme }) {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!closing) return;
+    const timer = setTimeout(() => setClosing(false), FADE_OUT);
+    return () => clearTimeout(timer);
+  }, [closing]);
+
   const isCurrent = (href) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/'));
 
   const toggle = <ThemeToggle theme={theme} onToggle={onToggleTheme} />;
@@ -60,14 +70,14 @@ export default function Navbar({ theme, onToggleTheme }) {
         <Bar
           toggle={toggle}
           button={
-            <button ref={openRef} type="button" className={'pdl-iconbtn' + (justClosed ? ' just-closed' : '')} aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} onPointerLeave={() => setJustClosed(false)}>
+            <button ref={openRef} type="button" className={'pdl-iconbtn' + (justClosed ? ' just-closed' : '')} aria-label="Open menu" aria-expanded={open} onClick={() => { setClosing(false); setOpen(true); }} onPointerLeave={() => setJustClosed(false)}>
               <span className="pdl-menuicon" aria-hidden="true"><span></span><span></span><span></span></span>
             </button>
           }
         />
       </header>
-      {open && (
-        <div role="dialog" aria-modal="true" aria-label="Site menu" className="pdl-overlay">
+      {(open || closing) && (
+        <div role="dialog" aria-modal="true" aria-label="Site menu" className={'pdl-overlay' + (open ? '' : ' is-closing')} inert={open ? undefined : ''}>
           <div className="pdl-wrap">
             <Bar
               toggle={toggle}

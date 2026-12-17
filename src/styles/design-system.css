@@ -825,8 +825,16 @@ a:hover {
 [data-theme="dark"] .pdl-logo {
   filter: invert(1);
 }
+/* The menu's bar has to sit exactly over the page's bar, or the logo and theme icon jump when it
+   opens and closes. So the menu still scrolls on short windows, but without a scrollbar of its own
+   (it would push everything to the left). */
 .pdl-overlay {
   overflow-x: hidden;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.pdl-overlay::-webkit-scrollbar {
+  display: none;
 }
 .pdl-menu-label {
   display: none;
@@ -918,8 +926,15 @@ a:hover {
 .pdl-iconbtn:hover .pdl-menuicon span:nth-child(3) {
   transform: scaleX(.8);
 }
+/* The whole menu fades; only the links move, so the bar stays still. */
 .pdl-overlay {
+  animation: pdlFadeIn .45s ease-in-out both;
+}
+.pdl-overlay .pdl-menu {
   animation: pdlMenuIn .45s ease-in-out both;
+}
+.pdl-overlay.is-closing {
+  animation: pdlMenuOut .2s ease-out both; /* same time as FADE_OUT in Navbar.jsx */
 }
 .pdl-overlay .pdl-close span {
   animation: pdlCloseIn .45s ease-in-out both;
@@ -927,13 +942,17 @@ a:hover {
 .pdl-overlay .pdl-close span+span {
   animation-name: pdlCloseIn2;
 }
+@keyframes pdlFadeIn {
+  from { opacity: 0; }
+}
+@keyframes pdlMenuOut {
+  to { opacity: 0; }
+}
 @keyframes pdlMenuIn {
   from {
-    opacity: 0;
     transform: translateY(-16px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
@@ -955,8 +974,12 @@ a:hover {
 }
 @media (prefers-reduced-motion:reduce) {
   .pdl-overlay,
+  .pdl-overlay .pdl-menu,
   .pdl-overlay .pdl-close span {
     animation: none;
+  }
+  .pdl-overlay.is-closing {
+    display: none;
   }
   .pdl-menuicon span {
     transition: none;
