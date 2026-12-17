@@ -1095,6 +1095,12 @@ body {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
+@media (max-width: 640px) { /* phones: 4% smaller */
+  .to-top { width: 50px; height: 50px; font-size: 21px; }
+  .to-top:hover,
+  .to-top:active,
+  .to-top:focus-visible { width: 131px; }
+}
 
 
 /* ==========================================================================
@@ -3175,16 +3181,18 @@ html.has-gl .hero::before { display: none; }
   .abx-body { padding-top: 30px; }
 }
 @media (max-width: 640px) {
-  /* phones: the lines box fills the screen; quote takes the free space, notes + controls at the bottom */
+  /* phones: the lines box fills the screen under the 62px top bar; quote takes the free space,
+     notes + controls near the bottom */
   .abx-body {
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: calc(100vh - 62px);
+    min-height: calc(100dvh - 62px);
     box-sizing: border-box;
     padding-block: clamp(16px, 4vh, 32px);
   }
   .abx-body .cs-pull {
+    font-size: 28.6px; /* 26px + 10% */
     height: auto;
-    flex: 1 1 auto;
+    flex: .97 1 0; /* 97% of the free space: pulls the notes + controls 3% closer to the quote */
     overflow: visible;
   }
 }
