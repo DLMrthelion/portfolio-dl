@@ -65,7 +65,7 @@ function Hero() {
         </div>
         <div className="hero-side">
           {/* ✏️ EDIT: side paragraph */}
-          <p className="pdl-t-lead">Creator, storyteller, &amp; product Designer. Graduated from Sheridan College &amp; Toronto Metropolitan University. Seeking a new Design role for 2027.</p>
+          <p className="pdl-t-lead">Creator, storyteller, &amp; product Designer. Graduated from Sheridan College &amp; Toronto Metropolitan University. Seeking a new design role for 2027.</p>
           <div className="hero-cta">
             <Button href="/contact" size="md">Chat with Me</Button>
             <a href="#work" onClick={toWork} className="hero-link">My work</a>
@@ -75,7 +75,7 @@ function Hero() {
       {/* ✏️ EDIT: the three small labels under the divider */}
       <div className="hero-foot">
         <ul className="hero-meta pdl-t-meta">
-          <li>Product Design / Storytelling</li>
+          <li>Digital Product Designer</li>
           <li>Film lover</li>
           <li>Available for design work</li>
         </ul>
