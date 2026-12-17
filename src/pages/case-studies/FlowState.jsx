@@ -101,11 +101,11 @@ export default function FlowState() {
       <CaseSteps>
         {/* Step 1 */}
         <CsStep label="BRAINSTORMING & PLANNING" barLabel={'BRAINSTORMING\n& PLANNING'} title="How it all started"
-          head={<p className="pdl-t-body">The first week was spent learning about the project’s scope and the responsibilities of each team member. This helped get everyone on the same page and helped the team assess different work and tasks.</p>}>
+          head={<p className="pdl-t-body">The first week of this project, was spent learning about the details of POV Film headquarter's, the project’s scope, and the creative involvement and responsibilities that we as 'mentees' would have. This helped get everyone on the same page and helped the team assess different work and tasks.</p>}>
           <Figure n={1} />
           <Pair>
-            <p className="pdl-t-body">During this period, we used Google Slides to structure our thoughts, include what we found relevant, and shape the aesthetic.</p>
-            <p className="pdl-t-body">Here the team divided themselves based on the different required tasks. I was initially assigned with Natalie in the graphics team.</p>
+            <p className="pdl-t-body">The TMU team divided themselves based on the different tasks. I was initially assigned with Natalie to the Branding & graphics team. Under the guidance of Jordan Foster and Victoria Evans from the Immersive international team, we brainstormed ideas for our first task.</p>
+            <p className="pdl-t-body">During this period, we used Google Slides to structure our thoughts, include what we believed relevant, and shape the aesthetic of the project.</p>
             <StepImage size="half" n={1} />
             <StepImage size="half" n={1} />
           </Pair>
@@ -113,7 +113,7 @@ export default function FlowState() {
 
         {/* Step 2 */}
         <CsStep label="GRAPHICS TEAM" title="Graphics & Branding team"
-          head={<p className="pdl-t-body">With Natalie, and under the supervision of the Immersive international team, we thought of ideas for our first task, the Eventbrite invite.</p>}>
+          head={<p className="pdl-t-body">Collaborating with Natalie, and under the tutelage and constant feedback of Victoria and Jordan, we aided in creating the projects branding elements. Before going into our first team task, the Eventbrite invite. </p>}>
           <Figure n={2} />
           <Pair>
             <p className="pdl-t-body">With help from Immersive’s graphic lead, we settled on using imagery from their team as the head invitation for now.</p>
