@@ -101,7 +101,7 @@ export default function FlowState() {
       <CaseSteps>
         {/* Step 1 */}
         <CsStep label="BRAINSTORMING & PLANNING" barLabel={'BRAINSTORMING\n& PLANNING'} title="How it all started"
-          head={<p className="pdl-t-body">The first week of this project, was spent learning about the details of POV Film headquarter's, the project’s scope, and the creative involvement and responsibilities that we as 'mentees' would have. This helped get everyone on the same page and helped the team assess different work and tasks.</p>}>
+          head={<p className="pdl-t-body">The first week of this project was spent learning about POV Film’s headquarters, the project’s scope, and the creative involvement and responsibilities that we as 'mentees' would have. This helped get everyone on the same page and helped the team assess different work and tasks.</p>}>
           <Figure n={1} />
           <Pair>
             <p className="pdl-t-body">The TMU team divided themselves based on the different tasks. I was initially assigned with Natalie to the Branding & graphics team. Under the guidance of Jordan Foster and Victoria Evans from the Immersive international team, we brainstormed ideas for our first task.</p>
@@ -113,7 +113,7 @@ export default function FlowState() {
 
         {/* Step 2 */}
         <CsStep label="GRAPHICS TEAM" title="Graphics & Branding team"
-          head={<p className="pdl-t-body">Collaborating with Natalie, and under the tutelage and constant feedback of Victoria and Jordan, we aided in creating the projects branding elements. Before going into our first team task, the Eventbrite invite. </p>}>
+          head={<p className="pdl-t-body">Collaborating with Natalie, and under the tutelage and constant feedback of Victoria and Jordan, we aided in creating the project’s branding elements before going into our first team task, the Eventbrite invite.</p>}>
           <Figure n={2} />
           <Pair>
             <p className="pdl-t-body">With help from Immersive’s graphic lead, we settled on using imagery from their team as the head invitation for now.</p>
